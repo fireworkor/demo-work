@@ -1,0 +1,60 @@
+<view class="qr-page">
+
+  <!-- 顶部提示 -->
+  <view class="tip-bar">
+    <text class="tip-icon">📲</text>
+    <text class="tip-text">请将二维码出示给店员扫描核销</text>
+  </view>
+
+  <!-- QR 码卡片 -->
+  <view class="qr-card" xhs:if="{{order}}">
+    <!-- 品牌装饰条 -->
+    <view class="qr-card-top-bar"></view>
+
+    <!-- Canvas 容器 -->
+    <view class="qr-wrap">
+      <canvas type="2d" id="qrCanvas" class="qr-canvas"></canvas>
+      <!-- 中心 Logo 遮层 -->
+      <view class="qr-logo-wrap">
+        <text class="qr-logo-text">美</text>
+      </view>
+    </view>
+
+    <!-- 数字核销码 -->
+    <view class="verify-code-row">
+      <text class="verify-label">核销码</text>
+      <text class="verify-num">{{order.verifyCode}}</text>
+    </view>
+
+    <!-- 分割线 -->
+    <view class="qr-divider"></view>
+
+    <!-- 订单信息 -->
+    <view class="order-info">
+      <text class="product-name">{{order.productName}}</text>
+      <text class="product-sub">{{order.productSubtitle}}</text>
+      <view class="info-row">
+        <text class="info-label">预约日期</text>
+        <text class="info-value">{{order.appointmentDate}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">预约时段</text>
+        <text class="info-value">{{order.appointmentSlot}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">门店</text>
+        <text class="info-value store-value">{{order.storeName}}</text>
+      </view>
+    </view>
+
+    <!-- 底部价格 -->
+    <view class="qr-card-bottom-bar">
+      <text class="bottom-label">实付金额</text>
+      <text class="bottom-price">¥{{order.amount}}</text>
+    </view>
+  </view>
+
+  <!-- 占位，防止被 tabBar 遮挡 -->
+  <view class="bottom-safe"></view>
+
+</view>

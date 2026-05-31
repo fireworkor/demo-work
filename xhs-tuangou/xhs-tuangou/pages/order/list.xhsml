@@ -1,0 +1,92 @@
+<view class="order-list-page">
+
+  <!-- 状态 Tab -->
+  <view class="order-tabs">
+    <view
+      class="order-tab {{activeTab === item.key ? 'active' : ''}}"
+      xhs:for="{{tabs}}"
+      xhs:key="key"
+      bindtap="switchTab"
+      data-key="{{item.key}}"
+    >
+      <text class="order-tab-text">{{item.label}}</text>
+      <view class="order-tab-line" xhs:if="{{activeTab === item.key}}"></view>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <scroll-view
+    scroll-y
+    class="order-scroll"
+    enable-pull-down-refresh
+    bindscrolltolower="loadMore"
+  >
+    <!-- 订单卡片 -->
+    <view
+      class="order-card card-section"
+      xhs:for="{{orders}}"
+      xhs:key="orderId"
+      bindtap="goOrderDetail"
+      data-id="{{item.orderId}}"
+    >
+      <!-- 卡片头部 -->
+      <view class="order-card-header">
+        <text class="order-card-store ellipsis flex-1">{{item.store.name}}</text>
+        <text class="order-status-tag {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+
+      <!-- 商品行 -->
+      <view class="order-card-product">
+        <image class="order-product-img" src="{{item.product.images[0]}}" mode="aspectFill" />
+        <view class="order-product-info flex-1">
+          <text class="order-product-name ellipsis-2">{{item.product.name}}</text>
+          <view class="order-product-bottom">
+            <text class="text-secondary text-sm">x{{item.quantity}}</text>
+            <text class="price-main" style="font-size:16px;">¥{{item.totalAmountText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 有效期 -->
+      <text class="order-expire text-sm text-placeholder">有效期至 {{item.expireTime}}</text>
+
+      <!-- 操作按钮行 -->
+      <view class="order-card-actions">
+        <!-- 待使用 -->
+        <block xhs:if="{{item.status === 'pending_use'}}">
+          <view class="order-action-btn btn-outline" catchtap="true" bindtap="viewCode" data-id="{{item.orderId}}">
+            <text class="order-action-text text-primary">查看核销码</text>
+          </view>
+          <view class="order-action-btn btn-gray" catchtap="true" bindtap="applyRefund" data-id="{{item.orderId}}">
+            <text class="order-action-text text-secondary">申请退款</text>
+          </view>
+        </block>
+        <!-- 已使用 -->
+        <block xhs:if="{{item.status === 'used'}}">
+          <view class="order-action-btn btn-outline" catchtap="true" bindtap="reorder" data-id="{{item.orderId}}">
+            <text class="order-action-text text-primary">再来一单</text>
+          </view>
+        </block>
+        <!-- 已退款/已过期 -->
+        <block xhs:if="{{item.status === 'refunded' || item.status === 'expired'}}">
+          <view class="order-action-btn btn-gray" catchtap="true">
+            <text class="order-action-text text-secondary">查看详情</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" xhs:if="{{!loading && orders.length === 0}}">
+      <text class="empty-state-icon">🛍️</text>
+      <text class="empty-state-text">暂无相关订单</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="home-loading" xhs:if="{{loading}}">
+      <text class="text-placeholder text-sm">加载中...</text>
+    </view>
+
+    <view style="height:40px;"></view>
+  </scroll-view>
+</view>

@@ -1,0 +1,60 @@
+<view class="merchant-orders-page">
+
+  <!-- Tab 栏 -->
+  <view class="orders-tabs">
+    <view
+      class="orders-tab {{activeTab === item.key ? 'active' : ''}}"
+      xhs:for="{{tabs}}"
+      xhs:key="key"
+      bindtap="switchTab"
+      data-key="{{item.key}}"
+    >
+      <text class="orders-tab-text">{{item.label}}</text>
+      <view class="orders-tab-line" xhs:if="{{activeTab === item.key}}"></view>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <scroll-view scroll-y class="orders-scroll">
+    <view
+      class="merchant-order-card card-section"
+      xhs:for="{{orders}}"
+      xhs:key="orderId"
+    >
+      <view class="merchant-order-header">
+        <text class="merchant-order-user text-secondary text-sm">用户：{{item.phoneText}}</text>
+        <text class="merchant-order-status {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+
+      <view class="merchant-order-product">
+        <image class="merchant-order-img" src="{{item.product.images[0]}}" mode="aspectFill" />
+        <view class="merchant-order-info flex-1">
+          <text class="merchant-order-name ellipsis-2">{{item.product.name}}</text>
+          <view class="merchant-order-meta">
+            <text class="text-secondary text-sm">x{{item.quantity}}</text>
+            <text class="text-primary" style="font-size:15px;font-weight:600;">¥{{item.totalAmountText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <text class="merchant-order-time text-sm text-placeholder">下单时间：{{item.createTime}}</text>
+
+      <!-- 退款审核操作 -->
+      <view class="merchant-order-actions" xhs:if="{{item.status === 'refunding'}}">
+        <view class="refund-reject-btn btn-outline" catchtap="true" bindtap="rejectRefund" data-id="{{item.orderId}}">
+          <text class="text-primary text-sm">拒绝退款</text>
+        </view>
+        <view class="refund-accept-btn btn-primary" catchtap="true" bindtap="acceptRefund" data-id="{{item.orderId}}" style="height:36px;font-size:13px;">
+          <text style="color:#fff;font-size:13px;">同意退款</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" xhs:if="{{orders.length === 0 && !loading}}">
+      <text class="empty-state-icon">📋</text>
+      <text class="empty-state-text">暂无相关订单</text>
+    </view>
+
+    <view style="height:40px;"></view>
+  </scroll-view>
+</view>

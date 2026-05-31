@@ -1,0 +1,107 @@
+<view class="product-detail-page" xhs:if="{{product}}">
+
+  <!-- 商品图片轮播 -->
+  <swiper class="product-swiper" autoplay circular indicator-dots indicator-active-color="#FF2442">
+    <swiper-item xhs:for="{{product.images}}" xhs:key="index">
+      <image class="product-swiper-img" src="{{item}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 粉色价格信息卡片 -->
+  <view class="price-card">
+    <view class="price-card-top">
+      <view class="price-card-badge">小红书专属团购</view>
+    </view>
+    <view class="price-card-main">
+      <view class="price-card-price-row">
+        <text class="price-main"><text class="price-main-prefix">¥</text>{{product.groupPrice}}</text>
+        <view class="tag tag-primary price-card-tag">到手价</view>
+        <text class="price-original" style="margin-left:8px;">¥{{product.originalPrice}}</text>
+      </view>
+      <text class="price-card-sales text-sm text-placeholder">已售 {{product.salesCount}}</text>
+    </view>
+    <!-- 服务标签 -->
+    <view class="price-card-service-tags">
+      <view class="service-tag" xhs:for="{{product.tags}}" xhs:key="index">
+        <text>{{item}}</text>
+      </view>
+    </view>
+    <!-- 分享行 -->
+    <view class="price-card-share">
+      <text class="price-card-share-text">❤️ 分享给好友一起享受团购优惠 →</text>
+    </view>
+  </view>
+
+  <!-- 商品标题 -->
+  <view class="card-section" style="margin:0 12px 10px;">
+    <text class="product-title">{{product.name}}</text>
+    <text class="product-desc text-secondary text-sm">{{product.description}}</text>
+  </view>
+
+  <!-- 服务与门店信息 -->
+  <view class="card-section" style="margin:0 12px 10px;">
+    <view class="list-row">
+      <text class="list-row-label">✅ 服务保障</text>
+      <text class="list-row-value text-success">随时退 · 免预约 · 过期自动退</text>
+    </view>
+    <view class="list-row">
+      <text class="list-row-label">📋 购买须知</text>
+      <view class="list-row-value" bindtap="toggleNotes">
+        <text>查看须知详情</text>
+        <text class="list-row-arrow">›</text>
+      </view>
+    </view>
+    <view class="list-row" style="border-bottom:none;">
+      <text class="list-row-label">📍 适用门店</text>
+      <view class="list-row-value" bindtap="viewStores">
+        <text>{{product.applicableStores.length}}家门店通用</text>
+        <text class="list-row-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 须知展开区 -->
+  <view class="card-section notes-panel" xhs:if="{{showNotes}}" style="margin:0 12px 10px;">
+    <text class="notes-title">购买须知</text>
+    <view class="notes-item">
+      <text class="notes-label">有效期</text>
+      <text class="notes-value">{{validityText}}</text>
+    </view>
+    <view class="notes-item">
+      <text class="notes-label">可用时间</text>
+      <text class="notes-value">{{product.usageTimeRange}} 节假日适用</text>
+    </view>
+    <view class="notes-item">
+      <text class="notes-label">使用规则</text>
+      <text class="notes-value">{{product.usageRules}}</text>
+    </view>
+  </view>
+
+  <!-- 团购详情 -->
+  <view class="card-section" style="margin:0 12px 10px;">
+    <text class="section-title" style="margin-bottom:12px;display:block;">团购详情</text>
+    <view class="service-item" xhs:for="{{product.serviceItems}}" xhs:key="index">
+      <text class="service-item-name">{{item.name}}</text>
+      <text class="service-item-price text-primary">¥{{item.price}}</text>
+    </view>
+  </view>
+
+  <!-- 底部留白 -->
+  <view style="height:90px;"></view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bottom-follow {{followed ? 'followed' : ''}}" bindtap="toggleFollow">
+      <text class="bottom-follow-icon">{{followed ? '❤️' : '🤍'}}</text>
+      <text class="bottom-follow-text">{{followed ? '已关注' : '关注老板'}}</text>
+    </view>
+    <view class="flex-1"></view>
+    <view class="buy-btn btn-primary" bindtap="onBuy">
+      <text class="buy-btn-text">立即购买 ¥{{product.groupPrice}}</text>
+    </view>
+  </view>
+</view>
+
+<view xhs:else>
+  <text class="text-placeholder text-sm text-center" style="padding:40px;display:block;">加载中...</text>
+</view>

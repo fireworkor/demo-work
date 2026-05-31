@@ -1,0 +1,55 @@
+<view class="merchant-products-page">
+
+  <!-- 状态 Tab -->
+  <view class="products-tabs">
+    <view class="products-tab {{activeTab === 'on' ? 'active' : ''}}" bindtap="switchTab" data-key="on">
+      <text class="products-tab-text">已上架</text>
+      <view class="products-tab-line" xhs:if="{{activeTab === 'on'}}"></view>
+    </view>
+    <view class="products-tab {{activeTab === 'off' ? 'active' : ''}}" bindtap="switchTab" data-key="off">
+      <text class="products-tab-text">已下架</text>
+      <view class="products-tab-line" xhs:if="{{activeTab === 'off'}}"></view>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <scroll-view scroll-y class="products-scroll">
+    <view class="product-item card-section" xhs:for="{{products}}" xhs:key="productId">
+      <view class="product-item-left">
+        <image class="product-item-img" src="{{item.images[0]}}" mode="aspectFill" />
+        <view class="product-item-info">
+          <text class="product-item-name ellipsis-2">{{item.name}}</text>
+          <view class="product-item-meta">
+            <text class="text-primary" style="font-size:15px;font-weight:600;">¥{{item.groupPrice}}</text>
+            <text class="text-placeholder text-sm">已售{{item.salesCount}}</text>
+          </view>
+          <text class="text-secondary text-sm">库存 {{item.stock}}</text>
+        </view>
+      </view>
+      <view class="product-item-actions">
+        <switch
+          checked="{{item.status === 'on'}}"
+          color="#FF2442"
+          bindchange="toggleStatus"
+          data-id="{{item.productId}}"
+          data-status="{{item.status}}"
+        />
+        <view class="edit-btn" bindtap="editProduct" data-id="{{item.productId}}">
+          <text class="edit-btn-text">编辑</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" xhs:if="{{products.length === 0 && !loading}}">
+      <text class="empty-state-icon">📦</text>
+      <text class="empty-state-text">暂无商品，点击右下角添加</text>
+    </view>
+
+    <view style="height:100px;"></view>
+  </scroll-view>
+
+  <!-- 新增按钮（浮动） -->
+  <view class="fab-btn" bindtap="addProduct">
+    <text class="fab-btn-text">＋</text>
+  </view>
+</view>

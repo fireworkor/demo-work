@@ -1,0 +1,121 @@
+<view class="home-page">
+
+  <!-- 顶部导航栏 -->
+  <view class="home-nav">
+    <view class="home-nav-logo">
+      <text class="home-nav-logo-icon">🍓</text>
+      <text class="home-nav-logo-name">红团</text>
+    </view>
+    <view class="home-search" bindtap="goSearch">
+      <text class="home-search-icon">🔍</text>
+      <text class="home-search-placeholder">搜索商家 / 团购商品</text>
+    </view>
+    <view class="home-location" bindtap="chooseCity">
+      <text class="home-location-icon">📍</text>
+      <text class="home-location-city">{{city}}</text>
+    </view>
+  </view>
+
+  <!-- Banner 轮播 -->
+  <view class="home-banner">
+    <swiper
+      class="banner-swiper"
+      autoplay="{{true}}"
+      interval="{{3000}}"
+      circular="{{true}}"
+      indicator-dots="{{true}}"
+      indicator-color="rgba(255,255,255,0.5)"
+      indicator-active-color="#FF2442"
+    >
+      <swiper-item xhs:for="{{banners}}" xhs:key="id" bindtap="onBannerTap" data-item="{{item}}">
+        <image class="banner-image" src="{{item.imageUrl}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 分类入口 -->
+  <view class="home-categories card-section">
+    <scroll-view scroll-x class="cat-scroll">
+      <view class="cat-list">
+        <view
+          class="cat-item"
+          xhs:for="{{categories}}"
+          xhs:key="id"
+          bindtap="onCategoryTap"
+          data-cat="{{item}}"
+        >
+          <view class="cat-icon-wrap" style="background:{{item.color}}">
+            <text class="cat-icon">{{item.icon}}</text>
+          </view>
+          <text class="cat-name">{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 附近商家推荐 -->
+  <view class="home-section">
+    <view class="section-header">
+      <text class="section-title">附近热门团购</text>
+      <text class="section-more" bindtap="viewMoreStores">查看更多 ›</text>
+    </view>
+    <!-- 双列瀑布流 -->
+    <view class="store-grid">
+      <view
+        class="store-card card"
+        xhs:for="{{stores}}"
+        xhs:key="storeId"
+        bindtap="goStoreDetail"
+        data-id="{{item.storeId}}"
+      >
+        <image class="store-card-cover" src="{{item.coverImage}}" mode="aspectFill" />
+        <view class="store-card-body">
+          <text class="store-card-name ellipsis">{{item.name}}</text>
+          <view class="store-card-meta">
+            <text class="store-card-distance text-secondary text-sm">{{item.distanceText}}</text>
+            <view class="tag tag-primary store-card-price">¥{{item.minPrice}}起</view>
+          </view>
+          <text class="store-card-sales text-sm text-placeholder">已售 {{item.salesCount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 精选商品 -->
+  <view class="home-section">
+    <view class="section-header">
+      <text class="section-title">精选团购</text>
+    </view>
+    <scroll-view scroll-x class="featured-scroll">
+      <view class="featured-list">
+        <view
+          class="featured-card card"
+          xhs:for="{{featuredProducts}}"
+          xhs:key="productId"
+          bindtap="goProductDetail"
+          data-id="{{item.productId}}"
+        >
+          <image class="featured-img" src="{{item.images[0]}}" mode="aspectFill" />
+          <view class="featured-body">
+            <text class="featured-name ellipsis-2">{{item.name}}</text>
+            <view class="featured-price-row">
+              <text class="price-main"><text class="price-main-prefix">¥</text>{{item.groupPrice}}</text>
+              <text class="price-original">¥{{item.originalPrice}}</text>
+            </view>
+            <view class="featured-btn btn-primary" bindtap="onBuyTap" catchtap="true" data-id="{{item.productId}}">
+              <text class="featured-btn-text">去抢购</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="home-loading" xhs:if="{{loading}}">
+    <text class="text-placeholder text-sm">加载中...</text>
+  </view>
+
+  <!-- 底部留白（TabBar 高度） -->
+  <view style="height:80px;"></view>
+</view>

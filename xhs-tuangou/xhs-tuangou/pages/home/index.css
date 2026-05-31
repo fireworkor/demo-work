@@ -1,0 +1,277 @@
+.home-page {
+  background: #F7F8FA;
+  min-height: 100vh;
+}
+
+/* ===== 顶部导航 ===== */
+.home-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #FFFFFF;
+}
+
+.home-nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.home-nav-logo-icon {
+  font-size: 20px;
+}
+
+.home-nav-logo-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FF2442;
+}
+
+.home-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #F7F8FA;
+  border-radius: 999px;
+  height: 34px;
+  padding: 0 14px;
+}
+
+.home-search-icon {
+  font-size: 14px;
+}
+
+.home-search-placeholder {
+  font-size: 13px;
+  color: #CCCCCC;
+}
+
+.home-location {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.home-location-icon {
+  font-size: 14px;
+}
+
+.home-location-city {
+  font-size: 13px;
+  color: #666666;
+}
+
+/* ===== Banner ===== */
+.home-banner {
+  margin: 0;
+}
+
+.banner-swiper {
+  width: 100%;
+  height: 180px;
+}
+
+.banner-image {
+  width: 100%;
+  height: 180px;
+}
+
+/* ===== 分类 ===== */
+.home-categories {
+  margin: 12px 12px;
+  padding: 16px;
+}
+
+.cat-scroll {
+  width: 100%;
+}
+
+.cat-list {
+  display: flex;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.cat-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-width: 52px;
+}
+
+.cat-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-icon {
+  font-size: 22px;
+}
+
+.cat-name {
+  font-size: 12px;
+  color: #333333;
+}
+
+/* ===== 通用 section ===== */
+.home-section {
+  padding: 0 12px;
+  margin-bottom: 12px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.section-more {
+  font-size: 13px;
+  color: #999999;
+}
+
+/* ===== 商家双列网格 ===== */
+.store-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.store-card {
+  width: calc(50% - 5px);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.store-card:active {
+  opacity: 0.88;
+}
+
+.store-card-cover {
+  width: 100%;
+  height: 140px;
+}
+
+.store-card-body {
+  padding: 10px;
+}
+
+.store-card-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1A1A1A;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.store-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.store-card-distance {
+  font-size: 12px;
+  color: #999999;
+}
+
+.store-card-price {
+  font-size: 11px;
+  padding: 2px 7px;
+}
+
+.store-card-sales {
+  font-size: 12px;
+  color: #CCCCCC;
+  display: block;
+}
+
+/* ===== 精选横滑 ===== */
+.featured-scroll {
+  width: 100%;
+}
+
+.featured-list {
+  display: flex;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.featured-card {
+  display: inline-flex;
+  flex-direction: column;
+  width: 150px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  white-space: normal;
+  vertical-align: top;
+}
+
+.featured-card:active {
+  opacity: 0.88;
+}
+
+.featured-img {
+  width: 150px;
+  height: 150px;
+}
+
+.featured-body {
+  padding: 8px 10px 10px;
+}
+
+.featured-name {
+  font-size: 13px;
+  color: #1A1A1A;
+  line-height: 1.4;
+  margin-bottom: 6px;
+  display: block;
+  min-height: 36px;
+}
+
+.featured-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.featured-btn {
+  height: 32px;
+  font-size: 12px;
+  padding: 0;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(255, 36, 66, 0.25);
+}
+
+.featured-btn-text {
+  font-size: 12px;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* loading */
+.home-loading {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}

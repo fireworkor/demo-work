@@ -1,0 +1,164 @@
+.confirm-page {
+  background: #F7F8FA;
+  min-height: 100vh;
+}
+
+.section-label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.confirm-store-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.confirm-store-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1A1A1A;
+}
+
+.confirm-store-more {
+  font-size: 13px;
+  color: #FF2442;
+}
+
+.confirm-product-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.confirm-product-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.confirm-product-name {
+  font-size: 14px;
+  color: #1A1A1A;
+  line-height: 1.4;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.confirm-price-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.confirm-service-tags {
+  display: flex;
+  gap: 6px;
+}
+
+.confirm-notes {
+  border-top: 1px solid #F0F0F0;
+  padding-top: 10px;
+  text-align: right;
+}
+
+/* ===== 数量控制 ===== */
+.confirm-field-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1A1A1A;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid #FF2442;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-btn.disabled {
+  border-color: #CCCCCC;
+}
+
+.qty-btn:active:not(.disabled) {
+  background: #FFF0F2;
+}
+
+.qty-btn-text {
+  font-size: 18px;
+  color: #FF2442;
+  line-height: 1;
+}
+
+.qty-btn.disabled .qty-btn-text {
+  color: #CCCCCC;
+}
+
+.qty-num {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1A1A1A;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* ===== 手机号 ===== */
+.phone-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid #F0F0F0;
+  border-radius: 12px;
+  padding: 0 14px;
+  height: 48px;
+}
+
+.phone-input {
+  flex: 1;
+  font-size: 15px;
+  color: #1A1A1A;
+  height: 48px;
+}
+
+.phone-fill-btn {
+  font-size: 13px;
+  color: #FF2442;
+  flex-shrink: 0;
+  padding: 4px 0;
+}
+
+/* ===== 底部 ===== */
+.confirm-total {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.confirm-total-label {
+  font-size: 12px;
+  color: #999999;
+}
+
+.confirm-total-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #FF2442;
+}
+
+.confirm-buy-btn {
+  min-width: 140px;
+  height: 46px;
+  font-size: 15px;
+}

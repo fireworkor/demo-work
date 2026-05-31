@@ -1,0 +1,147 @@
+.product-edit-page {
+  background: #F7F8FA;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.edit-scroll {
+  flex: 1;
+}
+
+.edit-section-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 14px;
+}
+
+/* ===== 图片上传 ===== */
+.image-upload-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.image-upload-item {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.upload-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+}
+
+.upload-delete {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-delete-icon {
+  color: #FFFFFF;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.image-upload-btn {
+  width: 80px;
+  height: 80px;
+  border: 1.5px dashed #CCCCCC;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.image-upload-btn:active {
+  background: #F7F8FA;
+}
+
+.upload-add-icon {
+  font-size: 28px;
+  color: #CCCCCC;
+  line-height: 1;
+}
+
+.upload-add-text {
+  color: #CCCCCC;
+  font-size: 11px;
+}
+
+/* ===== 表单字段 ===== */
+.edit-field {
+  border-bottom: 1px solid #F0F0F0;
+  padding: 12px 0;
+}
+
+.edit-field-label {
+  display: block;
+  font-size: 13px;
+  color: #999999;
+  margin-bottom: 6px;
+}
+
+.edit-field-label.required::before {
+  content: '* ';
+  color: #FF2442;
+}
+
+.edit-input {
+  font-size: 15px;
+  color: #1A1A1A;
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+.edit-textarea {
+  width: 100%;
+  min-height: 100px;
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+/* ===== 标签选择 ===== */
+.tag-selector {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tag-option {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #CCCCCC;
+  font-size: 13px;
+  color: #666666;
+}
+
+.tag-option.selected {
+  border-color: #FF2442;
+  background: #FFF0F2;
+  color: #FF2442;
+}
+
+/* ===== 底部按钮 ===== */
+.save-draft-btn {
+  height: 46px;
+}
+
+.publish-btn {
+  height: 46px;
+}

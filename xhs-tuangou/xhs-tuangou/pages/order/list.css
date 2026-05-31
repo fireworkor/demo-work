@@ -1,0 +1,170 @@
+.order-list-page {
+  background: #F7F8FA;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Tab 栏 ===== */
+.order-tabs {
+  display: flex;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F0F0F0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.order-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 0;
+  position: relative;
+}
+
+.order-tab-text {
+  font-size: 14px;
+  color: #999999;
+  padding-bottom: 10px;
+}
+
+.order-tab.active .order-tab-text {
+  color: #FF2442;
+  font-weight: 600;
+}
+
+.order-tab-line {
+  position: absolute;
+  bottom: 0;
+  width: 24px;
+  height: 2px;
+  background: #FF2442;
+  border-radius: 999px;
+}
+
+/* ===== 滚动区 ===== */
+.order-scroll {
+  flex: 1;
+  padding: 12px;
+}
+
+/* ===== 订单卡片 ===== */
+.order-card {
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.order-card:active {
+  opacity: 0.88;
+}
+
+.order-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.order-card-store {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1A1A1A;
+}
+
+.order-status-tag {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.status-pending {
+  color: #FF2442;
+  background: #FFF0F2;
+}
+
+.status-used {
+  color: #52C41A;
+  background: #F6FFED;
+}
+
+.status-refunding {
+  color: #FAAD14;
+  background: #FFFBE6;
+}
+
+.status-refunded {
+  color: #999999;
+  background: #F5F5F5;
+}
+
+.status-expired {
+  color: #999999;
+  background: #F5F5F5;
+}
+
+.order-card-product {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.order-product-img {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.order-product-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.order-product-name {
+  font-size: 14px;
+  color: #1A1A1A;
+  line-height: 1.4;
+}
+
+.order-product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-expire {
+  display: block;
+  margin-bottom: 12px;
+  color: #CCCCCC;
+}
+
+/* ===== 操作按钮 ===== */
+.order-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid #F0F0F0;
+  padding-top: 12px;
+}
+
+.order-action-btn {
+  height: 34px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.order-action-text {
+  font-size: 13px;
+}
+
+/* loading */
+.home-loading {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}

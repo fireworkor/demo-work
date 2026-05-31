@@ -1,0 +1,45 @@
+<view class="verify-result-page">
+
+  <!-- 成功态 -->
+  <view class="result-content" xhs:if="{{result.success}}">
+    <view class="result-icon-wrap success">
+      <text class="result-icon">✅</text>
+    </view>
+    <text class="result-title success-text">核销成功！</text>
+    <text class="result-sub text-secondary">消费记录已生效</text>
+
+    <view class="result-detail card-section" style="margin:32px 20px 0;">
+      <view class="list-row">
+        <text class="list-row-label">商品名称</text>
+        <text class="list-row-value ellipsis" style="max-width:180px;">{{result.order.product.name}}</text>
+      </view>
+      <view class="list-row">
+        <text class="list-row-label">核销份数</text>
+        <text class="list-row-value">x{{result.order.quantity}}</text>
+      </view>
+      <view class="list-row" style="border-bottom:none;">
+        <text class="list-row-label">核销时间</text>
+        <text class="list-row-value">{{verifyTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 失败态 -->
+  <view class="result-content" xhs:else>
+    <view class="result-icon-wrap failure">
+      <text class="result-icon">❌</text>
+    </view>
+    <text class="result-title failure-text">核销失败</text>
+    <text class="result-reason text-secondary">{{failReason}}</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="result-actions">
+    <view class="continue-btn btn-primary" bindtap="continueVerify" style="height:52px;">
+      <text style="color:#fff;font-size:16px;font-weight:700;">{{result.success ? '继续核销' : '重新核销'}}</text>
+    </view>
+    <view class="back-home-btn" bindtap="goHome">
+      <text class="text-secondary text-sm">返回工作台</text>
+    </view>
+  </view>
+</view>

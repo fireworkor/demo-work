@@ -1,0 +1,281 @@
+.login-page {
+  min-height: 100vh;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  padding: 0 32px;
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== 顶部 Logo ===== */
+.login-header {
+  padding-top: 80px;
+  margin-bottom: 32px;
+}
+
+.login-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.login-logo-icon {
+  font-size: 32px;
+}
+
+.login-logo-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #FF2442;
+  letter-spacing: 2px;
+}
+
+.login-slogan {
+  font-size: 14px;
+  color: #999999;
+  display: block;
+  margin-left: 40px;
+}
+
+/* ===== 插画区 ===== */
+.login-illustration {
+  flex: 1;
+  position: relative;
+  min-height: 220px;
+  margin: 0 -32px;
+}
+
+.illus-circle {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.illus-circle-1 {
+  width: 240px;
+  height: 240px;
+  background: linear-gradient(135deg, #FFF0F2 0%, #FFE4E8 100%);
+  top: -20px;
+  right: -60px;
+}
+
+.illus-circle-2 {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #F0F5FF 0%, #E8EEFF 100%);
+  top: 60px;
+  left: 20px;
+}
+
+.illus-circle-3 {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #F6FFED 0%, #E8FFD8 100%);
+  bottom: 20px;
+  right: 60px;
+}
+
+.illus-card {
+  position: absolute;
+  top: 40px;
+  left: 32px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.illus-emoji {
+  font-size: 28px;
+}
+
+.illus-card-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.illus-card-sub {
+  display: block;
+  font-size: 12px;
+  color: #FF2442;
+  margin-top: 2px;
+}
+
+.illus-tag {
+  position: absolute;
+  background: #FF2442;
+  color: #FFFFFF;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(255, 36, 66, 0.3);
+}
+
+.illus-tag-1 {
+  bottom: 50px;
+  left: 40px;
+}
+
+.illus-tag-2 {
+  bottom: 80px;
+  left: 130px;
+  background: #52C41A;
+  box-shadow: 0 4px 12px rgba(82, 196, 26, 0.3);
+}
+
+.illus-tag-3 {
+  top: 30px;
+  right: 40px;
+  background: #FAAD14;
+  box-shadow: 0 4px 12px rgba(250, 173, 20, 0.3);
+}
+
+/* ===== 描述文字 ===== */
+.login-desc {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-desc-text {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 6px;
+}
+
+.login-desc-sub {
+  display: block;
+  font-size: 13px;
+  color: #999999;
+}
+
+/* ===== 操作区 ===== */
+.login-actions {
+  width: 100%;
+}
+
+.login-agree {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.agree-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid #CCCCCC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 4px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.agree-checkbox.agreed {
+  background: #FF2442;
+  border-color: #FF2442;
+}
+
+.agree-check {
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.agree-text {
+  font-size: 12px;
+  color: #666666;
+}
+
+.agree-link {
+  font-size: 12px;
+  color: #FF2442;
+}
+
+.login-btn-wrap {
+  margin-bottom: 16px;
+}
+
+.login-btn {
+  background: linear-gradient(135deg, #FF2442 0%, #FF6B81 100%);
+  border-radius: 999px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 6px 20px rgba(255, 36, 66, 0.35);
+}
+
+.login-btn.disabled {
+  background: linear-gradient(135deg, #FFAAB6 0%, #FFC5CF 100%);
+  box-shadow: none;
+}
+
+.login-btn:active:not(.disabled) {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.login-btn-icon {
+  font-size: 18px;
+}
+
+.login-btn-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* 商家入口 */
+.merchant-entry {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+
+.merchant-entry-text {
+  font-size: 13px;
+  color: #999999;
+}
+
+/* loading */
+.login-loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.loading-inner {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 20px 32px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.loading-text {
+  font-size: 14px;
+  color: #666666;
+}

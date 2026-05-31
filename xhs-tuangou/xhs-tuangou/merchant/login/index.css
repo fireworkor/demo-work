@@ -1,0 +1,87 @@
+.merchant-login-page {
+  background: #F7F8FA;
+  min-height: 100vh;
+  padding: 60px 0 40px;
+}
+
+.merchant-login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.merchant-login-logo {
+  font-size: 52px;
+  margin-bottom: 12px;
+}
+
+.merchant-login-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 6px;
+}
+
+.merchant-login-sub {
+  font-size: 14px;
+  color: #999999;
+}
+
+.merchant-form-group {
+  margin-bottom: 20px;
+}
+
+.merchant-form-label {
+  display: block;
+  font-size: 14px;
+  color: #333333;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.merchant-input-wrap {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #F0F0F0;
+  border-radius: 12px;
+  padding: 0 16px;
+  height: 52px;
+  background: #FAFAFA;
+  gap: 8px;
+}
+
+.merchant-input {
+  flex: 1;
+  font-size: 15px;
+  color: #1A1A1A;
+  height: 52px;
+}
+
+.sms-btn {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  background: #FF2442;
+  border-radius: 8px;
+}
+
+.sms-btn.sms-btn-sent {
+  background: #CCCCCC;
+}
+
+.sms-btn:active:not(.sms-btn-sent) {
+  opacity: 0.85;
+}
+
+.sms-btn-text {
+  font-size: 13px;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.merchant-login-hint {
+  display: block;
+  text-align: center;
+  margin-top: 24px;
+  color: #CCCCCC;
+}

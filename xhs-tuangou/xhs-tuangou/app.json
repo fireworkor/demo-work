@@ -1,0 +1,76 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/order/list",
+    "pages/user/index",
+    "pages/login/index",
+    "pages/store/detail",
+    "pages/product/detail",
+    "pages/order/confirm",
+    "pages/order/detail"
+  ],
+  "subPackages": [
+    {
+      "root": "merchant",
+      "name": "merchant",
+      "independent": false,
+      "pages": [
+        "login/index",
+        "home/index",
+        "products/index",
+        "products/edit",
+        "orders/index",
+        "verify/index",
+        "verify/result"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "红团",
+    "backgroundColor": "#F7F8FA",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#CCCCCC",
+    "selectedColor": "#FF2442",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "iconPath": "assets/icons/home.svg",
+        "selectedIconPath": "assets/icons/home-active.svg",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/order/list",
+        "iconPath": "assets/icons/order.svg",
+        "selectedIconPath": "assets/icons/order-active.svg",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/user/index",
+        "iconPath": "assets/icons/user.svg",
+        "selectedIconPath": "assets/icons/user-active.svg",
+        "text": "我的"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "connectSocket": 10000,
+    "uploadFile": 30000,
+    "downloadFile": 10000
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于计算附近商家距离，为您推荐附近的团购优惠"
+    },
+    "scope.camera": {
+      "desc": "用于扫描核销二维码"
+    }
+  },
+  "sitemapLocation": "sitemap.json"
+}

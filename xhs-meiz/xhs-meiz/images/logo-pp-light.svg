@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 305" fill="none">
+  <!-- ── 大 P：竖干 ── -->
+  <line x1="86" y1="22" x2="86" y2="196"
+        stroke="#FDF5F0" stroke-width="9" stroke-linecap="square"/>
+  <!-- 大 P：顶衬线 -->
+  <line x1="70" y1="22" x2="102" y2="22"
+        stroke="#FDF5F0" stroke-width="6" stroke-linecap="round"/>
+  <!-- 大 P：底衬线 -->
+  <line x1="70" y1="196" x2="102" y2="196"
+        stroke="#FDF5F0" stroke-width="6" stroke-linecap="round"/>
+  <!-- 大 P：碗形弧 -->
+  <path d="M 86 22 C 158 22 168 52 168 79 C 168 106 158 135 86 135"
+        stroke="#FDF5F0" stroke-width="8" fill="none"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ── 小 p：竖干 ── -->
+  <line x1="113" y1="77" x2="113" y2="222"
+        stroke="#FDF5F0" stroke-width="7.5" stroke-linecap="square"/>
+  <!-- 小 p：碗形弧 -->
+  <path d="M 113 77 C 176 77 186 104 186 127 C 186 150 176 164 113 164"
+        stroke="#FDF5F0" stroke-width="7" fill="none"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- ── 装饰卷尾 ── -->
+  <path d="M 86 196 C 67 218 41 210 50 193 C 57 180 78 188 83 199"
+        stroke="#E8C4D0" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M 50 193 C 52 182 62 182 63 190"
+        stroke="#E8C4D0" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- ── 右下角装饰点 ── -->
+  <circle cx="186" cy="127" r="4.5" fill="#E8C4D0" opacity="0.9"/>
+
+  <!-- ── 细分隔线 ── -->
+  <line x1="38" y1="256" x2="222" y2="256"
+        stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
+
+  <!-- ── 品牌名 ── -->
+  <text x="130" y="276"
+        text-anchor="middle"
+        font-family="Georgia,'Times New Roman',serif"
+        font-size="16" fill="#FDF5F0" letter-spacing="4">PAOPAO美妆工作室</text>
+
+  <!-- ── 副标题 ── -->
+  <text x="130" y="296"
+        text-anchor="middle"
+        font-family="Georgia,'Times New Roman',serif"
+        font-size="11" fill="rgba(253,245,240,0.6)" letter-spacing="7">MAKEUP</text>
+</svg>

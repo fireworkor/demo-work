@@ -1,0 +1,8 @@
+{
+  "name": "xhs-meiz",
+  "version": "1.0.0",
+  "description": "美容沙龙小红书小程序",
+  "dependencies": {
+    "qrcode-generator": "^1.4.4"
+  }
+}

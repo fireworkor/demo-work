@@ -1,0 +1,360 @@
+/* ── 页面底色：深玫瑰暗调 ─────────────────────────── */
+.verify-page {
+  min-height: 100vh;
+  background: linear-gradient(170deg, #1C0F1A 0%, #2E1228 60%, #3D1530 100%);
+  padding: 40rpx 32rpx 80rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 扫码卡片 ─────────────────────────────────────── */
+.scan-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1rpx solid rgba(255, 255, 255, 0.12);
+  border-radius: 28rpx;
+  padding: 48rpx 32rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.scan-card:active { opacity: 0.75; }
+
+.scan-icon-wrap {
+  width: 160rpx;
+  height: 160rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28rpx;
+}
+
+/* 四角边框 */
+.scan-corner {
+  position: absolute;
+  width: 36rpx;
+  height: 36rpx;
+  border-color: #E8C4D0;
+  border-style: solid;
+}
+.scan-corner.tl { top: 0; left: 0; border-width: 5rpx 0 0 5rpx; border-radius: 6rpx 0 0 0; }
+.scan-corner.tr { top: 0; right: 0; border-width: 5rpx 5rpx 0 0; border-radius: 0 6rpx 0 0; }
+.scan-corner.bl { bottom: 0; left: 0; border-width: 0 0 5rpx 5rpx; border-radius: 0 0 0 6rpx; }
+.scan-corner.br { bottom: 0; right: 0; border-width: 0 5rpx 5rpx 0; border-radius: 0 0 6rpx 0; }
+
+.scan-camera-icon { font-size: 72rpx; }
+
+.scan-card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FDF5F0;
+  margin-bottom: 10rpx;
+}
+
+.scan-card-sub {
+  font-size: 24rpx;
+  color: rgba(253, 245, 240, 0.5);
+}
+
+/* ── 分隔线 ───────────────────────────────────────── */
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 36rpx;
+}
+
+.or-line {
+  flex: 1;
+  height: 1rpx;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.or-text {
+  font-size: 24rpx;
+  color: rgba(253, 245, 240, 0.4);
+}
+
+/* ── 手动输入区 ───────────────────────────────────── */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24rpx;
+}
+
+.input-label {
+  font-size: 26rpx;
+  color: rgba(253, 245, 240, 0.6);
+  letter-spacing: 2rpx;
+}
+
+.code-input {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1rpx solid rgba(232, 196, 208, 0.5);
+  border-radius: 20rpx;
+  height: 112rpx;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #FDF5F0;
+  text-align: center;
+  letter-spacing: 12rpx;
+}
+
+/* 未找到提示 */
+.not-found-tip {
+  background: rgba(232, 64, 64, 0.12);
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+}
+
+.not-found-text {
+  font-size: 24rpx;
+  color: #FF9090;
+}
+
+/* 核销按钮 */
+.verify-btn {
+  height: 96rpx;
+  background: linear-gradient(90deg, #B5748A, #8B4070);
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(139, 64, 112, 0.45);
+}
+
+.verify-btn:active { opacity: 0.82; transform: scale(0.97); }
+
+.verify-btn-disabled {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+.verify-btn-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FDF5F0;
+  letter-spacing: 2rpx;
+}
+
+/* ── 订单预览卡 ───────────────────────────────────── */
+.order-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.preview-badge {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.preview-check {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: #4CAF50;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 52rpx;
+}
+
+.preview-badge-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #FDF5F0;
+}
+
+.preview-card {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1rpx solid rgba(255, 255, 255, 0.12);
+  border-radius: 24rpx;
+  padding: 32rpx 32rpx 24rpx;
+}
+
+.preview-product-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #FDF5F0;
+  margin-bottom: 8rpx;
+}
+
+.preview-product-sub {
+  display: block;
+  font-size: 22rpx;
+  color: rgba(253, 245, 240, 0.45);
+  margin-bottom: 4rpx;
+}
+
+.preview-divider {
+  height: 1rpx;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 24rpx 0;
+}
+
+.preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+.preview-row:last-of-type { margin-bottom: 0; }
+
+.preview-label {
+  font-size: 26rpx;
+  color: rgba(253, 245, 240, 0.5);
+}
+
+.preview-value {
+  font-size: 26rpx;
+  color: #FDF5F0;
+  font-weight: 500;
+}
+
+.preview-amount-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preview-amount-label {
+  font-size: 28rpx;
+  color: rgba(253, 245, 240, 0.7);
+  font-weight: 500;
+}
+
+.preview-amount-price {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #E8C4D0;
+}
+
+/* 确认 / 取消按钮行 */
+.preview-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.preview-cancel-btn {
+  flex: 1;
+  height: 96rpx;
+  border: 1rpx solid rgba(253, 245, 240, 0.25);
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: rgba(253, 245, 240, 0.7);
+}
+
+.preview-cancel-btn:active { opacity: 0.7; }
+
+.preview-confirm-btn {
+  flex: 2;
+  height: 96rpx;
+  background: linear-gradient(90deg, #B5748A, #8B4070);
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #FDF5F0;
+  box-shadow: 0 8rpx 24rpx rgba(139, 64, 112, 0.45);
+}
+
+.preview-confirm-btn:active { opacity: 0.82; transform: scale(0.97); }
+
+/* ── 核销成功 ─────────────────────────────────────── */
+.success-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 60rpx;
+  opacity: 0;
+  transform: translateY(40rpx);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.success-wrap-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.success-circle {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4CAF50, #2E8B57);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+  box-shadow: 0 12rpx 40rpx rgba(76, 175, 80, 0.4);
+}
+
+.success-check {
+  font-size: 80rpx;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.success-title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #FDF5F0;
+  margin-bottom: 24rpx;
+}
+
+.success-product {
+  display: block;
+  font-size: 28rpx;
+  color: rgba(253, 245, 240, 0.75);
+  margin-bottom: 12rpx;
+  text-align: center;
+  padding: 0 32rpx;
+}
+
+.success-customer {
+  display: block;
+  font-size: 26rpx;
+  color: rgba(253, 245, 240, 0.55);
+  margin-bottom: 10rpx;
+}
+
+.success-time {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(253, 245, 240, 0.4);
+  margin-bottom: 60rpx;
+}
+
+.success-again-btn {
+  width: 280rpx;
+  height: 88rpx;
+  border: 1rpx solid rgba(232, 196, 208, 0.5);
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: #E8C4D0;
+  font-weight: 500;
+}
+
+.success-again-btn:active { opacity: 0.7; }

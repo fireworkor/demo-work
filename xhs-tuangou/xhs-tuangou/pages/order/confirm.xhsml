@@ -1,0 +1,94 @@
+<view class="confirm-page" xhs:if="{{product}}">
+
+  <!-- 商品信息 -->
+  <view class="card-section" style="margin:12px;">
+    <text class="section-label text-secondary text-sm">适用门店</text>
+    <view class="confirm-store-row">
+      <text class="confirm-store-name">{{store.name}}</text>
+      <text class="confirm-store-more text-primary text-sm" bindtap="viewStores">{{product.applicableStores.length}}店通用 ›</text>
+    </view>
+    <view class="confirm-product-row">
+      <image class="confirm-product-img" src="{{product.images[0]}}" mode="aspectFill" />
+      <view class="confirm-product-info flex-1">
+        <text class="confirm-product-name ellipsis-2">{{product.name}}</text>
+        <view class="confirm-price-row">
+          <text class="price-main" style="font-size:18px;"><text style="font-size:13px;">¥</text>{{product.groupPrice}}</text>
+          <text class="price-original" style="margin-left:8px;">¥{{product.originalPrice}}</text>
+        </view>
+        <view class="confirm-service-tags">
+          <text class="tag tag-gray text-sm">随时退</text>
+          <text class="tag tag-gray text-sm">过期自动退</text>
+        </view>
+      </view>
+    </view>
+    <view class="confirm-notes" bindtap="viewNotes">
+      <text class="text-secondary text-sm">购买须知 ›</text>
+    </view>
+  </view>
+
+  <!-- 购买份数 -->
+  <view class="card-section" style="margin:0 12px 10px;">
+    <view class="flex-between">
+      <text class="confirm-field-label">购买份数</text>
+      <view class="qty-control">
+        <view class="qty-btn {{quantity <= 1 ? 'disabled' : ''}}" bindtap="decreaseQty">
+          <text class="qty-btn-text">－</text>
+        </view>
+        <text class="qty-num">{{quantity}}</text>
+        <view class="qty-btn {{quantity >= maxQty ? 'disabled' : ''}}" bindtap="increaseQty">
+          <text class="qty-btn-text">＋</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 金额明细 -->
+  <view class="card-section" style="margin:0 12px 10px;">
+    <view class="list-row">
+      <text class="list-row-label">商品金额</text>
+      <text class="list-row-value text-primary">¥{{productTotal}}</text>
+    </view>
+    <view class="list-row" style="border-bottom:none;">
+      <text class="list-row-label">优惠券</text>
+      <view class="list-row-value text-placeholder" bindtap="selectCoupon">
+        <text>暂无可用</text>
+        <text class="list-row-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 手机号 -->
+  <view class="card-section" style="margin:0 12px 10px;">
+    <text class="confirm-field-label" style="margin-bottom:10px;display:block;">手机号码</text>
+    <view class="phone-row">
+      <input
+        class="phone-input"
+        type="number"
+        maxlength="11"
+        placeholder="请输入手机号"
+        placeholder-style="color:#CCCCCC;"
+        value="{{phone}}"
+        bindinput="onPhoneInput"
+      />
+      <text class="phone-fill-btn" bindtap="fillPhone">一键获取</text>
+    </view>
+  </view>
+
+  <!-- 底部留白 -->
+  <view style="height:90px;"></view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="confirm-total">
+      <text class="confirm-total-label">合计</text>
+      <text class="confirm-total-price price-main" style="font-size:20px;">¥{{totalAmount}}</text>
+    </view>
+    <view class="confirm-buy-btn btn-primary" bindtap="onPay" style="min-width:140px;height:46px;">
+      <text style="color:#fff;font-size:15px;font-weight:700;">立即购买</text>
+    </view>
+  </view>
+</view>
+
+<view xhs:else>
+  <text class="text-placeholder text-sm text-center" style="padding:40px;display:block;">加载中...</text>
+</view>

@@ -1,0 +1,116 @@
+<view class="list-page">
+  <!-- 状态 Tab 栏 -->
+  <view class="tab-bar">
+    <view
+      xhs:for="{{tabs}}"
+      xhs:key="key"
+      class="tab-item {{currentTab === item.key ? 'tab-active' : ''}}"
+      bindtap="switchTab"
+      data-key="{{item.key}}"
+    >
+      <text class="tab-text">{{item.label}}</text>
+      <view class="tab-line" xhs:if="{{currentTab === item.key}}"></view>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <scroll-view class="order-scroll" scroll-y xhs:if="{{filteredOrders.length > 0}}">
+    <view class="order-list">
+      <view
+        xhs:for="{{filteredOrders}}"
+        xhs:key="id"
+        class="order-card"
+      >
+        <!-- 顶部：门店名 + 状态 -->
+        <view class="order-card-top">
+          <text class="order-store-name">{{item.storeName}}</text>
+          <text class="order-status-tag status-{{item.status}}">
+            {{item.status === 'pending' ? '待使用' : item.status === 'completed' ? '已完成' : '已取消'}}
+          </text>
+        </view>
+
+        <view class="order-divider"></view>
+
+        <!-- 中间：商品信息 -->
+        <view class="order-product-row">
+          <view class="order-thumb cover-0">
+            <text class="order-thumb-text">美</text>
+          </view>
+          <view class="order-product-info">
+            <text class="order-product-name">{{item.productName}}</text>
+            <text class="order-product-sub">{{item.productSubtitle}}</text>
+          </view>
+          <view class="order-product-right">
+            <text class="order-product-price">¥{{item.amount}}</text>
+            <text class="order-product-qty">× {{item.quantity}}</text>
+          </view>
+        </view>
+
+        <view class="order-divider"></view>
+
+        <!-- 核销码：仅待使用订单展示，点击展示二维码 -->
+        <view class="verify-code-block" xhs:if="{{item.status === 'pending'}}" bindtap="showQrcode" data-id="{{item.id}}">
+          <view class="verify-code-row">
+            <view class="verify-code-left">
+              <text class="verify-code-label">核销码</text>
+              <text class="verify-code-hint">点击出示二维码给店员扫描</text>
+            </view>
+            <view class="verify-code-right">
+              <text class="verify-code-num">{{item.verifyCode || '------'}}</text>
+              <text class="verify-qr-arrow">〉</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="order-divider" xhs:if="{{item.status === 'pending'}}"></view>
+
+        <!-- 底部：时间 + 操作按钮 -->
+        <view class="order-card-bottom">
+          <text class="order-time">{{item.createdAt}}</text>
+          <view class="order-actions">
+            <!-- 待使用 -->
+            <view xhs:if="{{item.status === 'pending'}}">
+              <view class="order-action-row">
+                <view class="action-btn-outline" bindtap="callStore" data-id="{{item.id}}">
+                  <text>联系商家</text>
+                </view>
+                <view class="action-btn-outline" bindtap="refundOrder" data-id="{{item.id}}">
+                  <text>申请退款</text>
+                </view>
+              </view>
+            </view>
+            <!-- 已完成 -->
+            <view xhs:if="{{item.status === 'completed'}}">
+              <view class="action-btn-gold" bindtap="buyAgain" data-product-id="{{item.productId}}">
+                <text>再次购买</text>
+              </view>
+            </view>
+            <!-- 已取消：无操作按钮 -->
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="list-bottom-hint">
+      <text class="hint-text">— 已显示全部订单 —</text>
+    </view>
+    <view style="height: 40rpx;"></view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" xhs:if="{{filteredOrders.length === 0}}">
+    <view class="empty-icon-wrap">
+      <text class="empty-icon">🛍️</text>
+    </view>
+    <text class="empty-title">还没有订单</text>
+    <text class="empty-sub">快去看看有什么好套餐吧</text>
+    <view class="empty-btn meiz-btn-gold" bindtap="goHome">
+      <text>去逛逛</text>
+    </view>
+  </view>
+
+  <!-- 核销台悬浮入口 -->
+  <view class="verify-float" bindtap="goVerify">
+    <text class="verify-float-icon">✓</text>
+    <text class="verify-float-text">核销台</text>
+  </view>
+</view>

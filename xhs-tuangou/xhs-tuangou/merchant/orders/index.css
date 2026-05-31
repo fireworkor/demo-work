@@ -1,0 +1,131 @@
+.merchant-orders-page {
+  background: #F7F8FA;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.orders-tabs {
+  display: flex;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F0F0F0;
+  overflow-x: auto;
+}
+
+.orders-tab {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 16px 0;
+  position: relative;
+}
+
+.orders-tab-text {
+  font-size: 13px;
+  color: #999999;
+  padding-bottom: 10px;
+  white-space: nowrap;
+}
+
+.orders-tab.active .orders-tab-text {
+  color: #FF2442;
+  font-weight: 600;
+}
+
+.orders-tab-line {
+  position: absolute;
+  bottom: 0;
+  width: 24px;
+  height: 2px;
+  background: #FF2442;
+  border-radius: 999px;
+}
+
+.orders-scroll {
+  flex: 1;
+  padding: 12px;
+}
+
+.merchant-order-card {
+  margin-bottom: 10px;
+}
+
+.merchant-order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.merchant-order-user {
+  color: #999999;
+}
+
+.merchant-order-status {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.status-pending { color: #FF2442; background: #FFF0F2; }
+.status-used { color: #52C41A; background: #F6FFED; }
+.status-refunding { color: #FAAD14; background: #FFFBE6; }
+.status-refunded { color: #999999; background: #F5F5F5; }
+.status-expired { color: #999999; background: #F5F5F5; }
+
+.merchant-order-product {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.merchant-order-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.merchant-order-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.merchant-order-name {
+  font-size: 14px;
+  color: #1A1A1A;
+  line-height: 1.4;
+}
+
+.merchant-order-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.merchant-order-time {
+  display: block;
+  color: #CCCCCC;
+  margin-bottom: 10px;
+}
+
+.merchant-order-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid #F0F0F0;
+  padding-top: 12px;
+}
+
+.refund-reject-btn {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.refund-accept-btn {
+  height: 36px;
+  padding: 0 14px;
+}

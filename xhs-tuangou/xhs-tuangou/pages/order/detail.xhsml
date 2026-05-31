@@ -1,0 +1,118 @@
+<view class="order-detail-page" xhs:if="{{order}}">
+
+  <!-- 顶部状态区 -->
+  <view class="order-status-area {{order.statusClass}}">
+    <text class="order-status-title">{{order.statusText}}</text>
+    <text class="order-status-sub">团购订单</text>
+  </view>
+
+  <!-- 下单商品卡片 -->
+  <view class="card-section" style="margin:12px;">
+    <view class="detail-product-row">
+      <image class="detail-product-img" src="{{order.product.images[0]}}" mode="aspectFill" />
+      <view class="detail-product-info flex-1">
+        <text class="detail-product-name ellipsis-2">{{order.product.name}}</text>
+        <view class="detail-product-bottom">
+          <text class="text-secondary text-sm">x{{order.quantity}}</text>
+          <text class="price-main" style="font-size:16px;">¥{{order.totalAmountText}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="detail-service-row">
+      <text class="tag tag-gray text-sm">过期退</text>
+      <text class="tag tag-gray text-sm" style="margin-left:6px;">随时退</text>
+    </view>
+  </view>
+
+  <!-- 核销码区（待使用状态展示） -->
+  <view class="card-section verify-section" style="margin:0 12px 10px;" xhs:if="{{order.status === 'pending_use'}}">
+    <view class="verify-header">
+      <text class="verify-title">核销码 · <text class="text-primary">{{order.quantity}}</text> 可用</text>
+      <text class="verify-expire text-sm text-placeholder">有效期至 {{order.expireTime}}</text>
+    </view>
+
+    <!-- 二维码展示区 -->
+    <view class="qrcode-area">
+      <view class="qrcode-placeholder">
+        <text class="qrcode-placeholder-text">📱</text>
+        <text class="qrcode-placeholder-sub">二维码加载中</text>
+      </view>
+    </view>
+
+    <!-- 数字核销码 -->
+    <view class="verify-code-row">
+      <text class="verify-code-num">{{order.verificationCode}}</text>
+      <view class="verify-copy-btn" bindtap="copyCode">
+        <text class="verify-copy-text">复制</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已使用提示 -->
+  <view class="card-section used-notice" style="margin:0 12px 10px;" xhs:if="{{order.status === 'used'}}">
+    <text class="used-notice-icon">✅</text>
+    <text class="used-notice-text">此订单已核销使用</text>
+  </view>
+
+  <!-- 适用门店 -->
+  <view class="card-section" style="margin:0 12px 10px;">
+    <view class="store-row" bindtap="openMap">
+      <view class="store-row-info">
+        <text class="store-row-name">{{order.store.name}}</text>
+        <text class="store-row-addr text-secondary text-sm">{{order.store.city}} · {{order.store.address}}</text>
+      </view>
+      <view class="store-row-actions">
+        <view class="store-mini-btn" bindtap="openMap" catchtap="true">
+          <text>🗺️</text>
+          <text class="text-sm text-secondary">导航</text>
+        </view>
+        <view class="store-mini-btn" bindtap="makeCall" catchtap="true">
+          <text>📞</text>
+          <text class="text-sm text-secondary">电话</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="card-section" style="margin:0 12px 10px;">
+    <text class="section-title" style="margin-bottom:12px;display:block;">订单信息</text>
+    <view class="list-row">
+      <text class="list-row-label">订单编号</text>
+      <view class="list-row-value" bindtap="copyOrderId">
+        <text class="ellipsis" style="max-width:160px;">{{order.orderId}}</text>
+        <text class="list-row-arrow text-primary" style="margin-left:6px;">复制</text>
+      </view>
+    </view>
+    <view class="list-row">
+      <text class="list-row-label">下单时间</text>
+      <text class="list-row-value">{{order.createTime}}</text>
+    </view>
+    <view class="list-row">
+      <text class="list-row-label">手机号码</text>
+      <text class="list-row-value">{{order.phoneText}}</text>
+    </view>
+    <view class="list-row">
+      <text class="list-row-label">商品金额</text>
+      <text class="list-row-value text-primary">¥{{order.totalAmountText}}</text>
+    </view>
+    <view class="list-row" style="border-bottom:none;">
+      <text class="list-row-label">实付金额</text>
+      <text class="list-row-value text-primary text-bold">¥{{order.totalAmountText}}</text>
+    </view>
+  </view>
+
+  <!-- 底部留白 -->
+  <view style="height:90px;"></view>
+
+  <!-- 底部操作栏（待使用状态） -->
+  <view class="bottom-bar" xhs:if="{{order.status === 'pending_use'}}">
+    <view class="refund-btn btn-outline" style="flex:1;" bindtap="applyRefund">
+      <text class="text-primary" style="font-size:15px;font-weight:600;">申请售后</text>
+    </view>
+  </view>
+</view>
+
+<view xhs:else>
+  <text class="text-placeholder text-sm text-center" style="padding:40px;display:block;">加载中...</text>
+</view>

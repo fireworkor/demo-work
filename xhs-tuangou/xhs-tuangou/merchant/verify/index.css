@@ -1,0 +1,158 @@
+.verify-page {
+  background: #F7F8FA;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Tab 切换 ===== */
+.verify-tabs {
+  display: flex;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F0F0F0;
+}
+
+.verify-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 0;
+  position: relative;
+}
+
+.verify-tab-text {
+  font-size: 15px;
+  color: #999999;
+  padding-bottom: 10px;
+  font-weight: 500;
+}
+
+.verify-tab.active .verify-tab-text {
+  color: #FF2442;
+  font-weight: 600;
+}
+
+.verify-tab-line {
+  position: absolute;
+  bottom: 0;
+  width: 32px;
+  height: 2px;
+  background: #FF2442;
+  border-radius: 999px;
+}
+
+/* ===== 扫码区域 ===== */
+.verify-content {
+  flex: 1;
+}
+
+.scan-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 0;
+}
+
+.scan-frame {
+  width: 240px;
+  height: 240px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.scan-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: #FF2442;
+  border-style: solid;
+}
+
+.scan-tl { top: 0; left: 0; border-width: 3px 0 0 3px; }
+.scan-tr { top: 0; right: 0; border-width: 3px 3px 0 0; }
+.scan-bl { bottom: 0; left: 0; border-width: 0 0 3px 3px; }
+.scan-br { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
+
+.scan-line {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #FF2442, transparent);
+  top: 50%;
+  animation: scan-move 2s linear infinite;
+}
+
+@keyframes scan-move {
+  0% { top: 10%; }
+  50% { top: 90%; }
+  100% { top: 10%; }
+}
+
+.scan-center-icon {
+  font-size: 48px;
+  opacity: 0.3;
+}
+
+.scan-hint {
+  font-size: 14px;
+  color: #999999;
+  text-align: center;
+}
+
+/* ===== 手动输入 ===== */
+.manual-area {
+  padding: 48px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.manual-title {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+}
+
+.manual-sub {
+  display: block;
+  margin-bottom: 32px;
+}
+
+.manual-input-wrap {
+  width: 100%;
+  border: 2px solid #FF2442;
+  border-radius: 16px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  margin-bottom: 8px;
+}
+
+.manual-input {
+  width: 100%;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1A1A1A;
+  text-align: center;
+  letter-spacing: 4px;
+  height: 64px;
+}
+
+.manual-code-hint {
+  display: block;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.manual-confirm-btn.disabled {
+  background: linear-gradient(135deg, #FFAAB6 0%, #FFC5CF 100%);
+  box-shadow: none;
+}

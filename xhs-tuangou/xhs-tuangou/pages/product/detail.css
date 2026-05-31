@@ -1,0 +1,182 @@
+.product-detail-page {
+  background: #F7F8FA;
+  min-height: 100vh;
+}
+
+.product-swiper {
+  width: 100%;
+  height: 375px;
+}
+
+.product-swiper-img {
+  width: 100%;
+  height: 375px;
+}
+
+/* ===== 价格卡片 ===== */
+.price-card {
+  background: linear-gradient(160deg, #FFF0F2 0%, #FFE4E8 100%);
+  margin: 0;
+  padding: 16px;
+}
+
+.price-card-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.price-card-badge {
+  font-size: 11px;
+  color: #FF2442;
+  background: rgba(255, 36, 66, 0.1);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 36, 66, 0.2);
+}
+
+.price-card-main {
+  margin-bottom: 12px;
+}
+
+.price-card-price-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.price-card-tag {
+  font-size: 10px;
+  margin-left: 8px;
+}
+
+.price-card-sales {
+  display: block;
+  color: #999999;
+}
+
+.price-card-service-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.service-tag {
+  background: rgba(255, 255, 255, 0.7);
+  color: #666666;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.price-card-share {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.price-card-share-text {
+  font-size: 13px;
+  color: #FF2442;
+}
+
+/* ===== 商品标题 ===== */
+.product-title {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.product-desc {
+  display: block;
+  color: #666666;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ===== 须知面板 ===== */
+.notes-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 12px;
+}
+
+.notes-item {
+  display: flex;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.notes-label {
+  font-size: 13px;
+  color: #999999;
+  flex-shrink: 0;
+  width: 60px;
+}
+
+.notes-value {
+  font-size: 13px;
+  color: #333333;
+  flex: 1;
+  line-height: 1.5;
+}
+
+/* ===== 服务明细 ===== */
+.service-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #F0F0F0;
+}
+
+.service-item:last-child {
+  border-bottom: none;
+}
+
+.service-item-name {
+  font-size: 14px;
+  color: #333333;
+}
+
+.service-item-price {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ===== 底部操作栏 ===== */
+.bottom-follow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0 16px;
+}
+
+.bottom-follow-icon {
+  font-size: 20px;
+}
+
+.bottom-follow-text {
+  font-size: 11px;
+  color: #999999;
+}
+
+.buy-btn {
+  flex: 1;
+  max-width: 200px;
+  height: 46px;
+  font-size: 16px;
+}
+
+.buy-btn-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #FFFFFF;
+}

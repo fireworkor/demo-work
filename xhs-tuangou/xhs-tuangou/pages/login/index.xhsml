@@ -1,0 +1,73 @@
+<view class="login-page">
+  <!-- 顶部装饰区 -->
+  <view class="login-header">
+    <view class="login-logo">
+      <text class="login-logo-icon">🍓</text>
+      <text class="login-logo-name">红团</text>
+    </view>
+    <text class="login-slogan">本地团购 · 好货好价</text>
+  </view>
+
+  <!-- 插画氛围区 -->
+  <view class="login-illustration">
+    <view class="illus-circle illus-circle-1"></view>
+    <view class="illus-circle illus-circle-2"></view>
+    <view class="illus-circle illus-circle-3"></view>
+    <view class="illus-card">
+      <text class="illus-emoji">🎁</text>
+      <view class="illus-card-info">
+        <text class="illus-card-title">专属团购优惠</text>
+        <text class="illus-card-sub">已为您节省 ¥1,280</text>
+      </view>
+    </view>
+    <view class="illus-tag illus-tag-1">
+      <text>低至 ¥9.9</text>
+    </view>
+    <view class="illus-tag illus-tag-2">
+      <text>随时退</text>
+    </view>
+    <view class="illus-tag illus-tag-3">
+      <text>免预约</text>
+    </view>
+  </view>
+
+  <!-- 登录说明 -->
+  <view class="login-desc">
+    <text class="login-desc-text">使用小红书账号一键登录</text>
+    <text class="login-desc-sub">享受专属团购优惠，省心省力</text>
+  </view>
+
+  <!-- 操作区 -->
+  <view class="login-actions">
+    <!-- 协议勾选 -->
+    <view class="login-agree" bindtap="toggleAgree">
+      <view class="agree-checkbox {{agreed ? 'agreed' : ''}}">
+        <text xhs:if="{{agreed}}" class="agree-check">✓</text>
+      </view>
+      <text class="agree-text">我已阅读并同意</text>
+      <text class="agree-link" bindtap="viewPrivacy" catchtap="true">《隐私政策》</text>
+      <text class="agree-text">和</text>
+      <text class="agree-link" bindtap="viewTerms" catchtap="true">《用户协议》</text>
+    </view>
+
+    <!-- 主登录按钮 -->
+    <view class="login-btn-wrap">
+      <view class="login-btn {{agreed ? '' : 'disabled'}}" bindtap="handleLogin">
+        <text class="login-btn-icon">🔐</text>
+        <text class="login-btn-text">授权小红书账号登录</text>
+      </view>
+    </view>
+
+    <!-- 商家入口 -->
+    <view class="merchant-entry" bindtap="goMerchantLogin">
+      <text class="merchant-entry-text">我是商家 →</text>
+    </view>
+  </view>
+
+  <!-- loading 蒙层 -->
+  <view class="login-loading" xhs:if="{{loading}}">
+    <view class="loading-inner">
+      <text class="loading-text">登录中...</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,59 @@
+<view class="verify-page">
+
+  <!-- 模式切换 Tab -->
+  <view class="verify-tabs">
+    <view class="verify-tab {{mode === 'scan' ? 'active' : ''}}" bindtap="switchMode" data-mode="scan">
+      <text class="verify-tab-text">扫码核销</text>
+      <view class="verify-tab-line" xhs:if="{{mode === 'scan'}}"></view>
+    </view>
+    <view class="verify-tab {{mode === 'manual' ? 'active' : ''}}" bindtap="switchMode" data-mode="manual">
+      <text class="verify-tab-text">手动输入</text>
+      <view class="verify-tab-line" xhs:if="{{mode === 'manual'}}"></view>
+    </view>
+  </view>
+
+  <!-- 扫码模式 -->
+  <view class="verify-content" xhs:if="{{mode === 'scan'}}">
+    <view class="scan-area">
+      <view class="scan-frame">
+        <view class="scan-corner scan-tl"></view>
+        <view class="scan-corner scan-tr"></view>
+        <view class="scan-corner scan-bl"></view>
+        <view class="scan-corner scan-br"></view>
+        <view class="scan-line"></view>
+        <text class="scan-center-icon">📷</text>
+      </view>
+      <text class="scan-hint">将用户的核销二维码对准取景框</text>
+    </view>
+    <view class="scan-btn btn-primary" bindtap="startScan" style="margin:24px 20px;height:52px;">
+      <text style="color:#fff;font-size:16px;font-weight:700;">📷 开始扫码</text>
+    </view>
+  </view>
+
+  <!-- 手动输入模式 -->
+  <view class="verify-content" xhs:if="{{mode === 'manual'}}">
+    <view class="manual-area">
+      <text class="manual-title">输入核销码</text>
+      <text class="manual-sub text-secondary text-sm">请向用户获取 12 位核销码</text>
+      <view class="manual-input-wrap">
+        <input
+          class="manual-input"
+          type="number"
+          maxlength="12"
+          placeholder="请输入 12 位核销码"
+          placeholder-style="color:#CCCCCC;text-align:center;"
+          value="{{manualCode}}"
+          bindinput="onCodeInput"
+        />
+      </view>
+      <text class="manual-code-hint text-sm text-placeholder">{{manualCode.length}}/12</text>
+    </view>
+    <view
+      class="manual-confirm-btn btn-primary {{manualCode.length < 12 ? 'disabled' : ''}}"
+      style="margin:0 20px;height:52px;"
+      bindtap="confirmVerify"
+    >
+      <text style="color:#fff;font-size:16px;font-weight:700;">确认核销</text>
+    </view>
+  </view>
+</view>

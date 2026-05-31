@@ -1,0 +1,78 @@
+<view class="store-detail-page" xhs:if="{{store}}">
+
+  <!-- 封面轮播 -->
+  <view class="store-cover">
+    <swiper class="cover-swiper" autoplay circular indicator-dots indicator-active-color="#FF2442">
+      <swiper-item xhs:for="{{store.images}}" xhs:key="index">
+        <image class="cover-image" src="{{item}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 商家信息卡片 -->
+  <view class="store-info card-section" style="margin:12px;">
+    <view class="store-info-top">
+      <image class="store-logo" src="{{store.logo}}" mode="aspectFill" />
+      <view class="store-info-main flex-1">
+        <text class="store-name">{{store.name}}</text>
+        <view class="store-location">
+          <text class="store-addr text-secondary text-sm">{{store.address}}</text>
+          <text class="store-dist text-primary text-sm">{{distanceText}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="store-actions">
+      <view class="store-action-btn" bindtap="openMap">
+        <text class="store-action-icon">🗺️</text>
+        <text class="store-action-label">导航</text>
+      </view>
+      <view class="store-action-divider"></view>
+      <view class="store-action-btn" bindtap="makeCall">
+        <text class="store-action-icon">📞</text>
+        <text class="store-action-label">电话</text>
+      </view>
+    </view>
+    <!-- 标签行 -->
+    <view class="store-tags">
+      <view class="tag tag-primary-light" xhs:for="{{store.tags}}" xhs:key="index">
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 团购商品列表 -->
+  <view style="padding:0 12px;">
+    <view class="section-header">
+      <text class="section-title">到店团购</text>
+    </view>
+    <view class="product-grid">
+      <view
+        class="product-card card"
+        xhs:for="{{products}}"
+        xhs:key="productId"
+        bindtap="goProductDetail"
+        data-id="{{item.productId}}"
+      >
+        <image class="product-card-img" src="{{item.images[0]}}" mode="aspectFill" />
+        <view class="product-card-body">
+          <text class="product-card-name ellipsis-2">{{item.name}}</text>
+          <view class="product-card-price-row">
+            <text class="price-main" style="font-size:16px;"><text style="font-size:12px;">¥</text>{{item.groupPrice}}</text>
+            <text class="tag tag-primary-light" style="font-size:10px;margin-left:4px;">到手价</text>
+          </view>
+          <text class="price-original">¥{{item.originalPrice}}</text>
+          <view class="product-card-btn btn-primary" bindtap="onBuyTap" catchtap="true" data-id="{{item.productId}}" style="height:32px;margin-top:8px;font-size:12px;">
+            <text style="color:#fff;font-size:12px;font-weight:600;">去抢购</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height:40px;"></view>
+</view>
+
+<!-- 骨架屏 -->
+<view class="store-loading" xhs:else>
+  <text class="text-placeholder text-sm text-center" style="padding:40px;display:block;">加载中...</text>
+</view>

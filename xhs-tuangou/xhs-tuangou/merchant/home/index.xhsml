@@ -1,0 +1,78 @@
+<view class="merchant-home-page">
+
+  <!-- 顶部欢迎区 -->
+  <view class="merchant-hero">
+    <view class="merchant-welcome">
+      <text class="merchant-greeting">您好，{{merchantName}} 👋</text>
+      <text class="merchant-date text-sm">{{todayDate}}</text>
+    </view>
+  </view>
+
+  <!-- 今日数据概览 -->
+  <view class="stats-card card-section" style="margin:12px;">
+    <text class="stats-card-title">今日数据</text>
+    <view class="stats-grid">
+      <view class="stats-item">
+        <text class="stats-value text-primary">{{stats.todayOrders}}</text>
+        <text class="stats-label">今日订单</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <text class="stats-value" style="color:#52C41A;">{{stats.todayVerify}}</text>
+        <text class="stats-label">今日核销</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <text class="stats-value" style="color:#FAAD14;">¥{{stats.todayRevenueText}}</text>
+        <text class="stats-label">今日营业额</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-entry-grid" style="padding:0 12px;margin-bottom:12px;">
+    <!-- 核销（最突出） -->
+    <view class="quick-entry-verify" bindtap="goVerify">
+      <text class="quick-entry-verify-icon">📷</text>
+      <text class="quick-entry-verify-title">立即核销</text>
+      <text class="quick-entry-verify-sub">扫码 / 手动输入</text>
+    </view>
+    <!-- 其他入口 -->
+    <view class="quick-entry-others">
+      <view class="quick-entry-item" bindtap="goProducts">
+        <text class="quick-entry-icon">🛒</text>
+        <text class="quick-entry-label">商品管理</text>
+      </view>
+      <view class="quick-entry-item" bindtap="goOrders">
+        <text class="quick-entry-icon">📋</text>
+        <text class="quick-entry-label">订单管理</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近待核销订单 -->
+  <view style="padding:0 12px;">
+    <view class="section-header">
+      <text class="section-title">待核销订单</text>
+      <text class="section-more" bindtap="goOrders">查看全部 ›</text>
+    </view>
+
+    <view class="recent-order-card card-section" xhs:for="{{recentOrders}}" xhs:key="orderId" bindtap="goOrderDetail" data-id="{{item.orderId}}">
+      <view class="recent-order-header">
+        <text class="recent-order-product ellipsis flex-1">{{item.product.name}}</text>
+        <text class="tag tag-primary-light">待核销</text>
+      </view>
+      <view class="recent-order-info">
+        <text class="text-secondary text-sm">下单用户：{{item.phoneText}} · x{{item.quantity}}</text>
+        <text class="text-primary text-sm">¥{{item.totalAmountText}}</text>
+      </view>
+    </view>
+
+    <view class="empty-state" xhs:if="{{recentOrders.length === 0 && !loading}}">
+      <text class="empty-state-icon">🎉</text>
+      <text class="empty-state-text">暂无待核销订单</text>
+    </view>
+  </view>
+
+  <view style="height:40px;"></view>
+</view>

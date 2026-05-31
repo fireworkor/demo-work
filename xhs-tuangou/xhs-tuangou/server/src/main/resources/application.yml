@@ -1,0 +1,48 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/hongtuan?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    open-in-view: false
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+# JWT 配置
+jwt:
+  secret: hongtuan-secret-key-2024-xhs-miniprogram-very-long-key-for-hs256
+  user-expiration: 604800000     # 7天，单位毫秒
+  merchant-expiration: 86400000  # 1天
+
+# 小红书小程序配置（替换为真实的 AppID 和 Secret）
+xhs:
+  app-id: YOUR_XHS_APP_ID
+  app-secret: YOUR_XHS_APP_SECRET
+  login-url: https://miniapp.xiaohongshu.com/oauth/token
+
+# 短信配置（示例，替换为真实短信服务商）
+sms:
+  enabled: false   # false 时跳过真实发送，仅返回固定验证码 123456（开发用）
+  fixed-code: "123456"
+
+logging:
+  level:
+    com.hongtuan: INFO
+    org.hibernate.SQL: WARN

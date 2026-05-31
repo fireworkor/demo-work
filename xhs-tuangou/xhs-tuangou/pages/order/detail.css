@@ -1,0 +1,218 @@
+.order-detail-page {
+  background: #F7F8FA;
+  min-height: 100vh;
+}
+
+/* ===== 顶部状态区 ===== */
+.order-status-area {
+  padding: 24px 20px 20px;
+  background: #FFFFFF;
+}
+
+.order-status-area.status-pending {
+  background: linear-gradient(135deg, #FF2442 0%, #FF6B81 100%);
+}
+
+.order-status-area.status-used {
+  background: linear-gradient(135deg, #52C41A 0%, #73D13D 100%);
+}
+
+.order-status-area.status-refunding,
+.order-status-area.status-refunded,
+.order-status-area.status-expired {
+  background: linear-gradient(135deg, #AAAAAA 0%, #CCCCCC 100%);
+}
+
+.order-status-title {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.order-status-sub {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ===== 商品行 ===== */
+.detail-product-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.detail-product-img {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.detail-product-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.detail-product-name {
+  font-size: 14px;
+  color: #1A1A1A;
+  line-height: 1.4;
+}
+
+.detail-product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-service-row {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #F0F0F0;
+  padding-top: 10px;
+}
+
+/* ===== 核销码区 ===== */
+.verify-section {
+  text-align: center;
+}
+
+.verify-header {
+  margin-bottom: 20px;
+}
+
+.verify-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 4px;
+}
+
+.verify-expire {
+  display: block;
+  font-size: 12px;
+  color: #CCCCCC;
+}
+
+.qrcode-area {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.qrcode-placeholder {
+  width: 200px;
+  height: 200px;
+  background: #F7F8FA;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #E0E0E0;
+}
+
+.qrcode-placeholder-text {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.qrcode-placeholder-sub {
+  font-size: 12px;
+  color: #CCCCCC;
+}
+
+.verify-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+
+.verify-code-num {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1A1A1A;
+  letter-spacing: 3px;
+}
+
+.verify-copy-btn {
+  padding: 4px 12px;
+  background: #F7F8FA;
+  border-radius: 999px;
+  border: 1px solid #E0E0E0;
+}
+
+.verify-copy-text {
+  font-size: 13px;
+  color: #666666;
+}
+
+/* ===== 已使用提示 ===== */
+.used-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.used-notice-icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.used-notice-text {
+  font-size: 15px;
+  color: #52C41A;
+  font-weight: 500;
+}
+
+/* ===== 门店行 ===== */
+.store-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.store-row-info {
+  flex: 1;
+}
+
+.store-row-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1A1A1A;
+  margin-bottom: 4px;
+}
+
+.store-row-addr {
+  display: block;
+  color: #666666;
+  font-size: 12px;
+}
+
+.store-row-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.store-mini-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 12px;
+  background: #F7F8FA;
+  border-radius: 8px;
+}
+
+/* ===== 底部 ===== */
+.refund-btn {
+  height: 46px;
+}

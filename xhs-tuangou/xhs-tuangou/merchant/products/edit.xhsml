@@ -1,0 +1,125 @@
+<view class="product-edit-page">
+  <scroll-view scroll-y class="edit-scroll">
+
+    <!-- 商品图片 -->
+    <view class="card-section" style="margin:12px;">
+      <text class="edit-section-title">商品图片</text>
+      <view class="image-upload-area">
+        <view
+          class="image-upload-item"
+          xhs:for="{{images}}"
+          xhs:key="index"
+        >
+          <image class="upload-preview" src="{{item}}" mode="aspectFill" />
+          <view class="upload-delete" bindtap="deleteImage" data-index="{{index}}">
+            <text class="upload-delete-icon">×</text>
+          </view>
+        </view>
+        <view class="image-upload-btn" xhs:if="{{images.length < 9}}" bindtap="chooseImage">
+          <text class="upload-add-icon">+</text>
+          <text class="upload-add-text text-sm text-placeholder">添加图片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 基础信息 -->
+    <view class="card-section" style="margin:0 12px 10px;">
+      <text class="edit-section-title">基础信息</text>
+
+      <view class="edit-field">
+        <text class="edit-field-label required">商品名称</text>
+        <input class="edit-input" placeholder="请输入商品名称" value="{{form.name}}" bindinput="onInput" data-field="name" />
+      </view>
+      <view class="edit-field">
+        <text class="edit-field-label required">团购价格（¥）</text>
+        <input class="edit-input" type="digit" placeholder="请输入团购价格" value="{{form.groupPrice}}" bindinput="onInput" data-field="groupPrice" />
+      </view>
+      <view class="edit-field" style="border-bottom:none;">
+        <text class="edit-field-label required">划线原价（¥）</text>
+        <input class="edit-input" type="digit" placeholder="请输入划线原价" value="{{form.originalPrice}}" bindinput="onInput" data-field="originalPrice" />
+      </view>
+    </view>
+
+    <!-- 库存与限购 -->
+    <view class="card-section" style="margin:0 12px 10px;">
+      <text class="edit-section-title">库存与限购</text>
+      <view class="edit-field">
+        <text class="edit-field-label">最大库存</text>
+        <input class="edit-input" type="number" placeholder="请输入库存数量" value="{{form.stock}}" bindinput="onInput" data-field="stock" />
+      </view>
+      <view class="edit-field" style="border-bottom:none;">
+        <text class="edit-field-label">每人限购份数</text>
+        <input class="edit-input" type="number" placeholder="不限填 0" value="{{form.maxPerOrder}}" bindinput="onInput" data-field="maxPerOrder" />
+      </view>
+    </view>
+
+    <!-- 有效期 -->
+    <view class="card-section" style="margin:0 12px 10px;">
+      <text class="edit-section-title">有效期</text>
+      <view class="edit-field">
+        <text class="edit-field-label">购买后有效天数</text>
+        <input class="edit-input" type="number" placeholder="如：90" value="{{form.validityDays}}" bindinput="onInput" data-field="validityDays" />
+      </view>
+      <view class="edit-field" style="border-bottom:none;">
+        <text class="edit-field-label">可用时间段</text>
+        <input class="edit-input" placeholder="如：09:00-22:00" value="{{form.usageTimeRange}}" bindinput="onInput" data-field="usageTimeRange" />
+      </view>
+    </view>
+
+    <!-- 服务标签 -->
+    <view class="card-section" style="margin:0 12px 10px;">
+      <text class="edit-section-title">服务属性（可多选）</text>
+      <view class="tag-selector">
+        <view
+          class="tag-option {{form.tags.indexOf(item) !== -1 ? 'selected' : ''}}"
+          xhs:for="{{tagOptions}}"
+          xhs:key="index"
+          bindtap="toggleTag"
+          data-tag="{{item}}"
+        >
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商品描述 -->
+    <view class="card-section" style="margin:0 12px 10px;">
+      <text class="edit-section-title">商品描述</text>
+      <textarea
+        class="edit-textarea"
+        placeholder="请输入商品描述..."
+        placeholder-style="color:#CCCCCC;"
+        value="{{form.description}}"
+        bindinput="onInput"
+        data-field="description"
+        maxlength="500"
+      />
+    </view>
+
+    <!-- 购买须知 -->
+    <view class="card-section" style="margin:0 12px 10px;">
+      <text class="edit-section-title">购买须知</text>
+      <textarea
+        class="edit-textarea"
+        placeholder="请输入购买须知..."
+        placeholder-style="color:#CCCCCC;"
+        value="{{form.purchaseNotes}}"
+        bindinput="onInput"
+        data-field="purchaseNotes"
+        maxlength="500"
+      />
+    </view>
+
+    <view style="height:120px;"></view>
+  </scroll-view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar" style="gap:12px;">
+    <view class="save-draft-btn btn-outline flex-1" bindtap="saveDraft">
+      <text class="text-primary" style="font-size:14px;">保存草稿</text>
+    </view>
+    <view class="publish-btn btn-primary flex-1" bindtap="publish">
+      <text style="color:#fff;font-size:14px;font-weight:700;">立即上架</text>
+    </view>
+  </view>
+</view>

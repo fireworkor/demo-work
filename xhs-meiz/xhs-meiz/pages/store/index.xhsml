@@ -1,0 +1,247 @@
+<view class="page-wrap">
+  <!-- 自定义顶部导航（右侧预留系统胶囊按钮空间） -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px">
+    <view class="nav-inner" style="padding-right: {{navRightPadding}}px">
+      <!-- 左侧 Logo -->
+      <view class="nav-logo">
+        <image class="nav-logo-img" src="/images/logo-pp.svg" mode="aspectFit"/>
+      </view>
+      <!-- 搜索框 -->
+      <view class="nav-search">
+        <text class="search-icon-text">🔍</text>
+        <text class="search-placeholder">商品查询</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主内容区 -->
+  <scroll-view
+    class="main-scroll"
+    scroll-y
+    bindscrolltolower="onReachBottom"
+    style="height: calc(100vh - {{navBarHeight}}px - 50px)"
+  >
+    <!-- Banner 图 -->
+    <view class="banner-wrap">
+      <view class="banner-bg">
+        <!-- 品牌 Logo 居中展示 -->
+        <view class="banner-logo-area">
+          <image class="banner-logo-img" src="/images/logo-pp-light.svg" mode="aspectFit"/>
+        </view>
+        <!-- 底部装饰标语 -->
+        <view class="banner-bottom-bar">
+          <text class="banner-tagline">专业美妆 · 精致体验</text>
+          <text class="banner-sub">Professional Makeup · Exquisite Experience</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 店铺信息卡 -->
+    <view class="store-card">
+      <!-- 店铺基本信息行 -->
+      <view class="store-main-row">
+        <view class="store-logo-wrap">
+          <view class="store-logo">
+            <text class="store-logo-text">美</text>
+          </view>
+        </view>
+        <view class="store-info">
+          <text class="store-name">XX美容沙龙（示例店）</text>
+          <view class="store-meta">
+            <text class="store-distance">距您 {{store.distance}}</text>
+            <text class="store-sep"> / </text>
+            <text class="store-tag">到店团购</text>
+            <text class="store-sep"> / </text>
+            <text class="store-tag">团购到家</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 用户问候条（已登录时显示） -->
+      <view
+        class="greeting-bar"
+        xhs:if="{{hasLogin && userInfo}}"
+        bindtap="onGreetingTap"
+      >
+        <image class="greeting-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+        <text class="greeting-text">Hi，{{userInfo.nickName}}，欢迎光临 ✨</text>
+        <text class="greeting-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 服务类型 Tab -->
+    <view class="tab-bar">
+      <view
+        class="tab-item {{currentTab === 0 ? 'tab-active' : ''}}"
+        bindtap="switchTab"
+        data-index="0"
+      >
+        <text class="tab-text">到店团购</text>
+        <view class="tab-line" xhs:if="{{currentTab === 0}}"></view>
+      </view>
+      <view
+        class="tab-item {{currentTab === 1 ? 'tab-active' : ''}}"
+        bindtap="switchTab"
+        data-index="1"
+      >
+        <text class="tab-text">团购到家</text>
+        <view class="tab-line" xhs:if="{{currentTab === 1}}"></view>
+      </view>
+    </view>
+
+    <!-- 商品双列列表 -->
+    <view class="product-grid" xhs:if="{{productList.length > 0}}">
+      <view class="product-col">
+        <view
+          xhs:for="{{leftProducts}}"
+          xhs:key="id"
+          class="product-card"
+          bindtap="goToDetail"
+          data-id="{{item.id}}"
+        >
+          <view class="product-cover cover-{{item.coverColor}}">
+            <view class="cover-gradient">
+              <text class="cover-label">{{item.subtitle}}</text>
+            </view>
+          </view>
+          <view class="product-body">
+            <text class="product-name">{{item.name}}</text>
+            <text class="product-sub">{{item.subtitle}}</text>
+            <view class="product-tags">
+              <text
+                xhs:for="{{item.tags}}"
+                xhs:for-item="tag"
+                xhs:key="tag"
+                xhs:if="{{index < 2}}"
+                class="service-tag"
+              >{{tag}}</text>
+            </view>
+            <view class="product-price-area">
+              <text class="original-price">¥{{item.originalPrice}}起</text>
+              <view class="price-row">
+                <text class="price-label">到手价</text>
+                <text class="discount-price">¥{{item.discountPrice}}起</text>
+              </view>
+            </view>
+            <view class="order-btn" bindtap="goToOrder" data-id="{{item.id}}" catchtap="goToOrder">
+              <text>去下单</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="product-col">
+        <view
+          xhs:for="{{rightProducts}}"
+          xhs:key="id"
+          class="product-card"
+          bindtap="goToDetail"
+          data-id="{{item.id}}"
+        >
+          <view class="product-cover cover-{{item.coverColor}}">
+            <view class="cover-gradient">
+              <text class="cover-label">{{item.subtitle}}</text>
+            </view>
+          </view>
+          <view class="product-body">
+            <text class="product-name">{{item.name}}</text>
+            <text class="product-sub">{{item.subtitle}}</text>
+            <view class="product-tags">
+              <text
+                xhs:for="{{item.tags}}"
+                xhs:for-item="tag"
+                xhs:key="tag"
+                xhs:if="{{index < 2}}"
+                class="service-tag"
+              >{{tag}}</text>
+            </view>
+            <view class="product-price-area">
+              <text class="original-price">¥{{item.originalPrice}}起</text>
+              <view class="price-row">
+                <text class="price-label">到手价</text>
+                <text class="discount-price">¥{{item.discountPrice}}起</text>
+              </view>
+            </view>
+            <view class="order-btn" bindtap="goToOrder" data-id="{{item.id}}" catchtap="goToOrder">
+              <text>去下单</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-wrap" xhs:if="{{productList.length === 0}}">
+      <text class="empty-icon">🛍️</text>
+      <text class="empty-text">暂无相关套餐</text>
+    </view>
+
+    <view class="load-more" xhs:if="{{noMore && productList.length > 0}}">
+      <text class="load-text">已显示全部套餐</text>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </scroll-view>
+
+  <!-- 悬浮客服按钮 -->
+  <view class="float-btns">
+    <view class="float-btn float-phone" bindtap="callPhone">
+      <text class="float-time">{{currentTime}}</text>
+      <text class="float-icon">📞</text>
+    </view>
+  </view>
+
+  <!-- ===== 登录授权弹窗（进入自动弹出，有缓存则不弹）===== -->
+  <view class="login-mask" xhs:if="{{showLoginModal}}">
+    <view class="login-panel {{loginPanelAnim ? 'login-panel-in' : ''}}">
+      <!-- 品牌 Logo -->
+      <view class="login-logo">
+        <view class="login-logo-circle">
+          <text class="login-logo-text">美</text>
+        </view>
+      </view>
+
+      <text class="login-title">欢迎来到美容沙龙</text>
+      <text class="login-sub">授权小红书账号，享受专属预约服务</text>
+
+      <!-- getUserInfo 按钮 —— 平台唯一合规授权入口 -->
+      <button
+        class="login-auth-btn"
+        open-type="getUserInfo"
+        bindgetuserinfo="onGetUserInfo"
+        hover-class="login-auth-btn-hover"
+      >
+        <text class="login-auth-text">授权小红书账号登录</text>
+      </button>
+
+      <!-- 跳过（本次会话不再提示） -->
+      <view class="login-skip" bindtap="skipLogin">
+        <text class="login-skip-text">暂时跳过</text>
+      </view>
+
+      <text class="login-tip">仅获取您的昵称和头像，不会泄露其他隐私</text>
+    </view>
+  </view>
+
+  <!-- ===== 已登录用户菜单 ===== -->
+  <view class="login-mask" xhs:if="{{showUserMenu}}" bindtap="hideUserMenu">
+    <view class="user-menu-panel {{userMenuAnim ? 'login-panel-in' : ''}}" catchtap="noop">
+      <view class="user-menu-header">
+        <image class="user-menu-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+        <view class="user-menu-info">
+          <text class="user-menu-name">{{userInfo.nickName}}</text>
+          <text class="user-menu-desc">已登录</text>
+        </view>
+      </view>
+      <view class="user-menu-divider"></view>
+      <view class="user-menu-item" bindtap="goOrderList">
+        <text class="user-menu-item-icon">📋</text>
+        <text class="user-menu-item-text">我的订单</text>
+        <text class="user-menu-item-arrow">›</text>
+      </view>
+      <view class="user-menu-divider"></view>
+      <view class="user-menu-item" bindtap="onLogout">
+        <text class="user-menu-item-icon">🚪</text>
+        <text class="user-menu-item-text logout-text">退出登录</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,109 @@
+@import "./common/global.css";
+
+/* 美容沙龙业务全局 CSS 变量 */
+page {
+  --color-primary: #1A1A1A;
+  --color-gold: #F0B429;
+  --color-price: #E84040;
+  --color-price-bg: #FFF0F0;
+  --color-tag-bg: #FFF4E0;
+  --color-text-main: #1A1A1A;
+  --color-text-sub: #888888;
+  --color-text-hint: #AAAAAA;
+  --color-text-muted: #BBBBBB;
+  --color-border: #EEEEEE;
+  --bg-page: #F5F3F0;
+  --bg-card: #FFFFFF;
+  --bg-search: #F0EDEA;
+  --radius-card: 12rpx;
+  --radius-btn: 999rpx;
+  --radius-tag: 4rpx;
+  --shadow-card: 0 4rpx 12rpx rgba(0, 0, 0, 0.06);
+  background-color: var(--bg-page);
+  font-family: -apple-system-font, Helvetica Neue, Helvetica, sans-serif;
+  color: var(--color-text-main);
+  font-size: 28rpx;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 通用卡片样式 */
+.meiz-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 16rpx;
+}
+
+/* 通用胶囊按钮 */
+.meiz-btn-gold {
+  background: var(--color-gold);
+  color: #ffffff;
+  border-radius: var(--radius-btn);
+  font-size: 24rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.meiz-btn-gold:active {
+  opacity: 0.85;
+  transform: scale(0.96);
+}
+
+.meiz-btn-outline {
+  background: #ffffff;
+  color: var(--color-text-main);
+  border: 1rpx solid #D0D0D0;
+  border-radius: var(--radius-btn);
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.meiz-btn-outline:active {
+  opacity: 0.8;
+}
+
+/* 价格标签 */
+.meiz-price-tag {
+  background: var(--color-price-bg);
+  color: var(--color-price);
+  font-size: 22rpx;
+  border-radius: var(--radius-tag);
+  padding: 2rpx 8rpx;
+  font-weight: 500;
+}
+
+/* 服务标签 */
+.meiz-service-tag {
+  background: #F5F5F5;
+  color: var(--color-text-sub);
+  font-size: 22rpx;
+  border-radius: var(--radius-tag);
+  padding: 4rpx 10rpx;
+}
+
+/* 分割线 */
+.meiz-divider {
+  height: 1rpx;
+  background: var(--color-border);
+  margin: 0 24rpx;
+}
+
+/* 页面底部安全区占位 */
+.safe-bottom {
+  height: 120rpx;
+}
+
+.container {
+  font-size: 28rpx;
+  overflow: hidden;
+}

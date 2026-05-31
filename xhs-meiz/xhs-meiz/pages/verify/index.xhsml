@@ -1,0 +1,117 @@
+<view class="verify-page">
+
+  <!-- ══ 输入 / 扫码区（idle & notfound） ══════════════ -->
+  <view xhs:if="{{verifyState !== 'success'}}">
+
+    <!-- 扫码按钮 -->
+    <view class="scan-card" bindtap="onScan" xhs:if="{{verifyState !== 'found'}}">
+      <view class="scan-icon-wrap">
+        <view class="scan-corner tl"></view>
+        <view class="scan-corner tr"></view>
+        <view class="scan-corner bl"></view>
+        <view class="scan-corner br"></view>
+        <text class="scan-camera-icon">📷</text>
+      </view>
+      <text class="scan-card-title">扫码核销</text>
+      <text class="scan-card-sub">扫描客户出示的核销码</text>
+    </view>
+
+    <!-- 分隔线 -->
+    <view class="or-divider" xhs:if="{{verifyState !== 'found'}}">
+      <view class="or-line"></view>
+      <text class="or-text">或手动输入</text>
+      <view class="or-line"></view>
+    </view>
+
+    <!-- 手动输入区 -->
+    <view class="input-section" xhs:if="{{verifyState !== 'found'}}">
+      <text class="input-label">核销码</text>
+      <input
+        class="code-input"
+        type="number"
+        maxlength="6"
+        value="{{inputCode}}"
+        placeholder="请输入 6 位核销码"
+        placeholder-style="color:#4A3040; font-size:32rpx; text-align:center;"
+        bindinput="onInputCode"
+        confirm-type="done"
+        bindconfirm="onVerifyTap"
+        adjust-position="true"
+      />
+      <!-- 未找到提示 -->
+      <view class="not-found-tip" xhs:if="{{verifyState === 'notfound'}}">
+        <text class="not-found-text">⚠️ 未找到匹配订单，请检查核销码</text>
+      </view>
+      <view
+        class="verify-btn {{inputCode.length >= 4 ? '' : 'verify-btn-disabled'}}"
+        bindtap="onVerifyTap"
+      >
+        <text class="verify-btn-text">开始核销</text>
+      </view>
+    </view>
+
+    <!-- ══ 订单预览（found） ══════════════════════════ -->
+    <view class="order-preview" xhs:if="{{verifyState === 'found' && foundOrder}}">
+      <view class="preview-badge">
+        <text class="preview-check">✓</text>
+        <text class="preview-badge-text">已找到订单</text>
+      </view>
+
+      <view class="preview-card">
+        <text class="preview-product-name">{{foundOrder.productName}}</text>
+        <text class="preview-product-sub">{{foundOrder.productSubtitle}}</text>
+
+        <view class="preview-divider"></view>
+
+        <view class="preview-row">
+          <text class="preview-label">客户姓名</text>
+          <text class="preview-value">{{foundOrder.contactName}}</text>
+        </view>
+        <view class="preview-row">
+          <text class="preview-label">联系电话</text>
+          <text class="preview-value">{{foundOrder.contactPhone}}</text>
+        </view>
+        <view class="preview-row">
+          <text class="preview-label">预约日期</text>
+          <text class="preview-value">{{foundOrder.appointmentDate}}</text>
+        </view>
+        <view class="preview-row">
+          <text class="preview-label">预约时段</text>
+          <text class="preview-value">{{foundOrder.appointmentSlot}}</text>
+        </view>
+
+        <view class="preview-divider"></view>
+
+        <view class="preview-amount-row">
+          <text class="preview-amount-label">实付金额</text>
+          <text class="preview-amount-price">¥{{foundOrder.amount}}</text>
+        </view>
+      </view>
+
+      <view class="preview-actions">
+        <view class="preview-cancel-btn" bindtap="cancelVerify">
+          <text>取消</text>
+        </view>
+        <view class="preview-confirm-btn" bindtap="confirmVerify">
+          <text>确认核销</text>
+        </view>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- ══ 核销成功（success） ════════════════════════ -->
+  <view class="success-wrap {{successAnim ? 'success-wrap-in' : ''}}" xhs:if="{{verifyState === 'success'}}">
+    <view class="success-circle">
+      <text class="success-check">✓</text>
+    </view>
+    <text class="success-title">核销成功</text>
+    <text class="success-product">{{foundOrder.productName}}</text>
+    <text class="success-customer">客户：{{foundOrder.contactName}} {{foundOrder.contactPhone}}</text>
+    <text class="success-time">核销时间：{{verifiedAt}}</text>
+    <view class="success-again-btn" bindtap="resetVerify">
+      <text>继续核销</text>
+    </view>
+  </view>
+
+</view>

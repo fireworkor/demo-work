@@ -1,0 +1,113 @@
+<view class="detail-page">
+  <!-- 主滚动区 -->
+  <scroll-view class="detail-scroll" scroll-y>
+    <!-- 商品图片轮播 -->
+    <view class="swiper-wrap">
+      <swiper
+        class="product-swiper"
+        indicator-dots="{{true}}"
+        indicator-color="rgba(255,255,255,0.5)"
+        indicator-active-color="#F0B429"
+        autoplay="{{false}}"
+        circular="{{true}}"
+      >
+        <swiper-item xhs:for="{{coverList}}" xhs:key="index">
+          <view class="swiper-cover cover-{{item}}">
+            <view class="swiper-gradient">
+              <text class="swiper-sub">{{product.subtitle}}</text>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!-- 商品信息卡 -->
+    <view class="info-card meiz-card">
+      <!-- 价格区 -->
+      <view class="info-price-row">
+        <text class="info-price-label">到手价</text>
+        <text class="info-price">¥{{product.discountPrice}}</text>
+        <text class="info-price-unit">起</text>
+      </view>
+      <text class="info-original-price">原价 ¥{{product.originalPrice}}起</text>
+      <!-- 商品名 -->
+      <text class="info-name">{{product.name}}</text>
+      <text class="info-sub">{{product.subtitle}}</text>
+      <!-- 标签 -->
+      <view class="info-tags">
+        <text
+          xhs:for="{{product.tags}}"
+          xhs:for-item="tag"
+          xhs:key="tag"
+          class="info-tag"
+        >{{tag}}</text>
+      </view>
+    </view>
+
+    <!-- 服务内容卡 -->
+    <view class="section-card meiz-card">
+      <text class="section-title">服务内容</text>
+      <view class="service-list">
+        <view xhs:for="{{product.services}}" xhs:key="index" class="service-item">
+          <text class="service-check">✓</text>
+          <text class="service-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 使用须知卡 -->
+    <view class="section-card meiz-card">
+      <view class="notice-header" bindtap="toggleNotice">
+        <text class="section-title">使用须知</text>
+        <text class="notice-arrow">{{noticeExpanded ? '收起' : '展开'}}</text>
+      </view>
+      <view class="notice-list">
+        <view
+          xhs:for="{{product.notices}}"
+          xhs:key="index"
+          class="notice-item"
+          xhs:if="{{noticeExpanded || index < 3}}"
+        >
+          <text class="notice-dot">·</text>
+          <text class="notice-text">{{item}}</text>
+        </view>
+      </view>
+      <view
+        class="notice-expand-btn"
+        bindtap="toggleNotice"
+        xhs:if="{{product.notices && product.notices.length > 3 && !noticeExpanded}}"
+      >
+        <text class="expand-text">查看全部须知</text>
+        <text class="expand-arrow">↓</text>
+      </view>
+    </view>
+
+    <!-- 门店信息卡 -->
+    <view class="section-card meiz-card">
+      <text class="section-title">门店信息</text>
+      <view class="store-row">
+        <view class="store-info-left">
+          <text class="store-info-name">{{store.name}}</text>
+          <text class="store-info-addr">{{store.address}}</text>
+        </view>
+        <view class="nav-btn-wrap" bindtap="openMap">
+          <text class="nav-btn-text">导航</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view style="height: 140rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部固定下单栏 -->
+  <view class="bottom-bar">
+    <view class="bottom-price-area">
+      <text class="bottom-price-label">到手价</text>
+      <text class="bottom-price">¥{{product.discountPrice}}<text class="bottom-price-unit">起</text></text>
+    </view>
+    <view class="bottom-order-btn meiz-btn-gold" bindtap="goCheckout">
+      <text>立即下单</text>
+    </view>
+  </view>
+</view>
